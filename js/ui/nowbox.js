@@ -1,14 +1,14 @@
 // Now box: chord symbol and its fitting.
-import { modeKey, syncKeySel } from "../keys.js?v=2026.11.28.2-b8153ae";
-import { paintLoop } from "../loop.js?v=2026.11.28.2-b8153ae";
-import { VOICINGS, state, scheduleSave, shared } from "../state.js?v=2026.11.28.2-b8153ae";
-import { accSym } from "../theory/spelling.js?v=2026.11.28.2-b8153ae";
-import { kbUpdate } from "./keyboard.js?v=2026.11.28.2-b8153ae";
-import { paintKeyChip, fitKeyRow, keyLabel } from "./keychip.js?v=2026.11.28.2-b8153ae";
-import { computeSpec, paintPads } from "./pads.js?v=2026.11.28.2-b8153ae";
-import { typeHeld, extStillHeld } from "./palette.js?v=2026.11.28.2-b8153ae";
-import { paintSuggestions } from "./strip.js?v=2026.11.28.2-b8153ae";
-import { paintGuitar } from "./guitar.js?v=2026.11.28.2-b8153ae";
+import { modeKey, syncKeySel } from "../keys.js?v=2026.11.28.3-052cd87";
+import { paintLoop } from "../loop.js?v=2026.11.28.3-052cd87";
+import { VOICINGS, state, scheduleSave, shared } from "../state.js?v=2026.11.28.3-052cd87";
+import { accSym } from "../theory/spelling.js?v=2026.11.28.3-052cd87";
+import { kbUpdate } from "./keyboard.js?v=2026.11.28.3-052cd87";
+import { paintKeyChip, fitKeyRow, keyLabel } from "./keychip.js?v=2026.11.28.3-052cd87";
+import { computeSpec, paintPads } from "./pads.js?v=2026.11.28.3-052cd87";
+import { typeHeld, extStillHeld } from "./palette.js?v=2026.11.28.3-052cd87";
+import { paintSuggestions } from "./strip.js?v=2026.11.28.3-052cd87";
+import { paintGuitar } from "./guitar.js?v=2026.11.28.3-052cd87";
 
 // Shrink the Now symbol only when a long name (e.g. F#6sus4(add9)) would
 // overflow its card; short ones like Cmaj7 keep the full display size.

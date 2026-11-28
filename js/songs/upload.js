@@ -1,16 +1,16 @@
 // Upload: AI prompt text, schema, answer parsing and validation, load flow.
-import { keyDegrees, SPELL_LI } from "../keys.js?v=2026.11.28.2-b8153ae";
-import { upSave, LIB_MAX, libKey, libFind, libId, libWrite, paintLib } from "./library.js?v=2026.11.28.2-b8153ae";
-import { progStop, progSet } from "./playback.js?v=2026.11.28.2-b8153ae";
-import { upSelected, upKeyApply, upSelect, upStoreCopy, upLoadOne } from "./song.js?v=2026.11.28.2-b8153ae";
-import { state, shared } from "../state.js?v=2026.11.28.2-b8153ae";
-import { Theory } from "../theory/index.js?v=2026.11.28.2-b8153ae";
-import { wrap12 } from "../theory/quality.js?v=2026.11.28.2-b8153ae";
-import { repairJson, tidyChord, is13, from13 } from "./normalize.js?v=2026.11.28.2-b8153ae";
-import { normalizeAiPaste, normalizeAiVersion } from "./aipaste.js?v=2026.11.28.2-b8153ae";
-import { upFullSecs } from "./fullchart.js?v=2026.11.28.2-b8153ae";
-import { computeSpec } from "../ui/pads.js?v=2026.11.28.2-b8153ae";
-import { paintSuggestions } from "../ui/strip.js?v=2026.11.28.2-b8153ae";
+import { keyDegrees, SPELL_LI } from "../keys.js?v=2026.11.28.3-052cd87";
+import { upSave, LIB_MAX, libKey, libFind, libId, libWrite, paintLib } from "./library.js?v=2026.11.28.3-052cd87";
+import { progStop, progSet } from "./playback.js?v=2026.11.28.3-052cd87";
+import { upSelected, upKeyApply, upSelect, upStoreCopy, upLoadOne } from "./song.js?v=2026.11.28.3-052cd87";
+import { state, shared } from "../state.js?v=2026.11.28.3-052cd87";
+import { Theory } from "../theory/index.js?v=2026.11.28.3-052cd87";
+import { wrap12 } from "../theory/quality.js?v=2026.11.28.3-052cd87";
+import { repairJson, tidyChord, is13, from13 } from "./normalize.js?v=2026.11.28.3-052cd87";
+import { normalizeAiPaste, normalizeAiVersion } from "./aipaste.js?v=2026.11.28.3-052cd87";
+import { upFullSecs } from "./fullchart.js?v=2026.11.28.3-052cd87";
+import { computeSpec } from "../ui/pads.js?v=2026.11.28.3-052cd87";
+import { paintSuggestions } from "../ui/strip.js?v=2026.11.28.3-052cd87";
 
 // ===== Song Upload (full mode only) =====
 // Contract: contract/song-contract.schema.json (embedded below as #songSchemaJson, copied to the
