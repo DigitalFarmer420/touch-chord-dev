@@ -1,10 +1,10 @@
 // Sustain button and the sustain pool.
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.27.24-b887337";
-import { unlock } from "../audio/unlock.js?v=2026.11.27.24-b887337";
-import { finalizeOne } from "../loop.js?v=2026.11.27.24-b887337";
-import { state, loop, shared } from "../state.js?v=2026.11.27.24-b887337";
-import { updateSymbol } from "./nowbox.js?v=2026.11.27.24-b887337";
-import { stripTails } from "./strip.js?v=2026.11.27.24-b887337";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.1-7917ac8";
+import { unlock } from "../audio/unlock.js?v=2026.11.28.1-7917ac8";
+import { finalizeOne } from "../loop.js?v=2026.11.28.1-7917ac8";
+import { state, loop, shared } from "../state.js?v=2026.11.28.1-7917ac8";
+import { updateSymbol } from "./nowbox.js?v=2026.11.28.1-7917ac8";
+import { stripTails } from "./strip.js?v=2026.11.28.1-7917ac8";
 export var sustainPool;
 
 function sustainEnabled() {

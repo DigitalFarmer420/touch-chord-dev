@@ -1,11 +1,11 @@
 // My songs library (touchChord.library.v1): storage, open, versions, delete, list.
-import { progStop } from "./playback.js?v=2026.11.27.24-b887337";
-import { upSelected, upKeyApply, upKeyNow, upSelect, upEsc } from "./song.js?v=2026.11.27.24-b887337";
-import { UP_STORE, upCheck, upBuild, upRemove } from "./upload.js?v=2026.11.27.24-b887337";
-import { state, shared } from "../state.js?v=2026.11.27.24-b887337";
-import { computeSpec } from "../ui/pads.js?v=2026.11.27.24-b887337";
-import { paintSongBar } from "../ui/songbar.js?v=2026.11.27.24-b887337";
-import { paintSuggestions } from "../ui/strip.js?v=2026.11.27.24-b887337";
+import { progStop } from "./playback.js?v=2026.11.28.1-7917ac8";
+import { upSelected, upKeyApply, upKeyNow, upSelect, upEsc } from "./song.js?v=2026.11.28.1-7917ac8";
+import { UP_STORE, upCheck, upBuild, upRemove } from "./upload.js?v=2026.11.28.1-7917ac8";
+import { state, shared } from "../state.js?v=2026.11.28.1-7917ac8";
+import { computeSpec } from "../ui/pads.js?v=2026.11.28.1-7917ac8";
+import { paintSongBar } from "../ui/songbar.js?v=2026.11.28.1-7917ac8";
+import { paintSuggestions } from "../ui/strip.js?v=2026.11.28.1-7917ac8";
 // v77: My songs. touchChord.library.v1 = { v: 1, active: id|null, sel, songs: [{ id, title, artist, added,
 // song: <raw JSON>, choice, reviewed, locked, liveKey }] }, max 50. U is the active song (or null).
 // Saving never fails silently (upSaveErr in the panel); a full library never evicts.
