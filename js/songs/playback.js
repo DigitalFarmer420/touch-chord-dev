@@ -1,28 +1,29 @@
 // The progression player: walk, Play song, step state, song key, progSet.
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.1-7917ac8";
-import { unlock } from "../audio/unlock.js?v=2026.11.28.1-7917ac8";
-import { activeKey, namePc, keyRootName, setKeySpell } from "../keys.js?v=2026.11.28.1-7917ac8";
-import { stopPlayback } from "../loop.js?v=2026.11.28.1-7917ac8";
-import { KIDS_SONG_KEY } from "./kids-songs.js?v=2026.11.28.1-7917ac8";
-import { upSave } from "./library.js?v=2026.11.28.1-7917ac8";
-import { magicReset, progBadge } from "./magic.js?v=2026.11.28.1-7917ac8";
-import { PROG_BAR, PROGRESSIONS, progList, progSteps, sameChord, progIndexFor } from "./presets.js?v=2026.11.28.1-7917ac8";
-import { progHold, progLockPick } from "./proghold.js?v=2026.11.28.1-7917ac8";
-import { upInList, songTempo, paintUpNext, progLoopBar, upKeyApply, upKeyNow } from "./song.js?v=2026.11.28.1-7917ac8";
-import { state, loop, scheduleSave, shared } from "../state.js?v=2026.11.28.1-7917ac8";
-import { wrap12 } from "../theory/quality.js?v=2026.11.28.1-7917ac8";
-import { paHintHide } from "../ui/hints.js?v=2026.11.28.1-7917ac8";
-import { kbSound, kidsSoloSpec, kbScheduleReset } from "../ui/keyboard.js?v=2026.11.28.1-7917ac8";
-import { paintNextHint, paintProgActive, magicHintClear } from "../ui/next.js?v=2026.11.28.1-7917ac8";
-import { updateSymbol } from "../ui/nowbox.js?v=2026.11.28.1-7917ac8";
-import { computeSpec, renderPads, highlightMidisFromSpec, PERCUSSIVE_SOUNDS, refreshHeld } from "../ui/pads.js?v=2026.11.28.1-7917ac8";
-import { paintProg } from "../ui/progbar.js?v=2026.11.28.1-7917ac8";
-import { fxStepPulse } from "../ui/pulse.js?v=2026.11.28.1-7917ac8";
-import { clearSuggestPreview, STRIP_EXT, PREVIEW_MS, stripKey, applySuggestion, prettyAcc, stripLabel, wireStripTap, paintSuggestions, fitStrip } from "../ui/strip.js?v=2026.11.28.1-7917ac8";
-import { layoutSongGrid } from "../ui/songgrid.js?v=2026.11.28.1-7917ac8";
-import { BADGE_SLOTS, badgeCenter, badgeInset } from "../ui/badgeslots.js?v=2026.11.28.1-7917ac8";
-import { sustainPool } from "../ui/sustain.js?v=2026.11.28.1-7917ac8";
-import { songIdentity, worldIdentity, resumeRule, barOffset, sameSong } from "./transport-policy.js?v=2026.11.28.1-7917ac8";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.2-b8153ae";
+import { unlock } from "../audio/unlock.js?v=2026.11.28.2-b8153ae";
+import { activeKey, namePc, keyRootName, setKeySpell } from "../keys.js?v=2026.11.28.2-b8153ae";
+import { stopPlayback } from "../loop.js?v=2026.11.28.2-b8153ae";
+import { KIDS_SONG_KEY } from "./kids-songs.js?v=2026.11.28.2-b8153ae";
+import { upSave } from "./library.js?v=2026.11.28.2-b8153ae";
+import { magicReset, progBadge } from "./magic.js?v=2026.11.28.2-b8153ae";
+import { PROG_BAR, PROGRESSIONS, progList, progSteps, sameChord, progIndexFor } from "./presets.js?v=2026.11.28.2-b8153ae";
+import { progHold, progLockPick } from "./proghold.js?v=2026.11.28.2-b8153ae";
+import { upInList, songTempo, paintUpNext, progLoopBar, upKeyApply, upKeyNow } from "./song.js?v=2026.11.28.2-b8153ae";
+import { state, loop, scheduleSave, shared } from "../state.js?v=2026.11.28.2-b8153ae";
+import { wrap12 } from "../theory/quality.js?v=2026.11.28.2-b8153ae";
+import { paHintHide } from "../ui/hints.js?v=2026.11.28.2-b8153ae";
+import { kbSound, kidsSoloSpec, kbScheduleReset } from "../ui/keyboard.js?v=2026.11.28.2-b8153ae";
+import { paintNextHint, paintProgActive, magicHintClear } from "../ui/next.js?v=2026.11.28.2-b8153ae";
+import { updateSymbol } from "../ui/nowbox.js?v=2026.11.28.2-b8153ae";
+import { computeSpec, renderPads, highlightMidisFromSpec, PERCUSSIVE_SOUNDS, refreshHeld } from "../ui/pads.js?v=2026.11.28.2-b8153ae";
+import { paintProg } from "../ui/progbar.js?v=2026.11.28.2-b8153ae";
+import { fxStepPulse } from "../ui/pulse.js?v=2026.11.28.2-b8153ae";
+import { clearSuggestPreview, STRIP_EXT, PREVIEW_MS, stripKey, applySuggestion, prettyAcc, stripLabel, wireStripTap, paintSuggestions, fitStrip } from "../ui/strip.js?v=2026.11.28.2-b8153ae";
+import { songGridOn } from "./jam.js?v=2026.11.28.2-b8153ae";
+import { layoutSongGrid, decorateSongGrid } from "../ui/songgrid.js?v=2026.11.28.2-b8153ae";
+import { BADGE_SLOTS, badgeCenter, badgeInset } from "../ui/badgeslots.js?v=2026.11.28.2-b8153ae";
+import { sustainPool } from "../ui/sustain.js?v=2026.11.28.2-b8153ae";
+import { songIdentity, worldIdentity, resumeRule, barOffset, sameSong } from "./transport-policy.js?v=2026.11.28.2-b8153ae";
 
 export const prog = { style: null, mode: null, keySig: null, key: null, idx: 0, list: [], steps: [], targets: [], badges: [], badgeOverflow: [], badgeReport: null,
   cur: -1, playing: false, paused: false, pauseSnap: null, walkHome: null, playTapAt: 0, timer: 0, si: 0, nextT: 0, groups: [], gid: 0, uiT: [], flashT: 0, log: [], tmp: 0, unplaced: 0, model: null,
@@ -141,14 +142,27 @@ export function progDecorate(el, model) {
   // that bright row (E♭maj7 under E♭maj9) was an 8px sliver and could not be
   // tapped. Treat the bright row as gone, and the moved chip as occupying major.
   var phoneLand = document.documentElement.classList.contains("lay-phone-land") && !document.documentElement.classList.contains("kv");
-  var occ = model.chips.map(function (c) {
+  var songMode = songGridOn({
+    kids: state.style === "kids",
+    kv: document.documentElement.classList.contains("kv"),
+    style: state.style,
+    song: !!(p && p.up)
+  }) && !state.simple;
+  var occ, groups;
+  if (songMode) {
+    // Unplayed style chords do not reserve a cell. Every played chord gets its own.
+    var songPlace = decorateSongGrid(el, chipEls, noteEls);
+    groups = songPlace.groups;
+    occ = songPlace.occ;
+  } else {
+  occ = model.chips.map(function (c) {
     return { row: (phoneLand && c.row === "bright") ? "happy" : c.row, hc: c.hc };
   });
   function free(row, hc) {
     if (phoneLand && row === "bright") return false;
     return !occ.some(function (o) { return o.row === row && Math.abs(o.hc - hc) < 2; });
   }
-  var groups = [];   // { el, steps: [i...] }
+  groups = [];   // { el, steps: [i...] }
   prog.steps.forEach(function (s, i) {
     for (var g = 0; g < groups.length; g++) {
       if (sameChord(groups[g].item, s.item)) { groups[g].steps.push(i); prog.targets[i] = groups[g].el; return; }
@@ -191,6 +205,8 @@ export function progDecorate(el, model) {
     groups.push({ el: tgt, item: s.item, steps: [i] });
     prog.targets[i] = tgt;
   });
+  }
+  if (!songMode) el.style.removeProperty("--song-halves");
   el.classList.toggle("gutl", occ.some(function (o) { return o.hc === 0; }));
   el.classList.toggle("gutr", occ.some(function (o) { return o.hc === 14; }));
   // v60: order badges only with Config > Progression numbers on (both modes; off by default).

@@ -1,22 +1,22 @@
 // The chord table / scale strip: model, chips, taps, preview, fitting.
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.1-7917ac8";
-import { unlock } from "../audio/unlock.js?v=2026.11.28.1-7917ac8";
-import { activeKey, keyDegrees, keyRootName, suggestionKey } from "../keys.js?v=2026.11.28.1-7917ac8";
-import { paintKidChip } from "../kids.js?v=2026.11.28.1-7917ac8";
-import { paTwin, playAlongGo, playAlongChip } from "../songs/playalong.js?v=2026.11.28.1-7917ac8";
-import { setItemState, progSync, progDecorate, placeBadges } from "../songs/playback.js?v=2026.11.28.1-7917ac8";
-import { state, fingers, shared } from "../state.js?v=2026.11.28.1-7917ac8";
-import { Theory } from "../theory/index.js?v=2026.11.28.1-7917ac8";
-import { wrap12, blankExt, mapQuality } from "../theory/quality.js?v=2026.11.28.1-7917ac8";
-import { accSym } from "../theory/spelling.js?v=2026.11.28.1-7917ac8";
-import { paHintMiss } from "./hints.js?v=2026.11.28.1-7917ac8";
-import { kbSound, kidsSoloSpec, kbScheduleReset, kbCancelReset } from "./keyboard.js?v=2026.11.28.1-7917ac8";
-import { paintNextHint, paintProgActive, kidsGoldGo, kidsGoldPad } from "./next.js?v=2026.11.28.1-7917ac8";
-import { updateSymbol } from "./nowbox.js?v=2026.11.28.1-7917ac8";
-import { computeSpec, highlightMidisFromSpec, refreshHeld } from "./pads.js?v=2026.11.28.1-7917ac8";
-import { paintProg } from "./progbar.js?v=2026.11.28.1-7917ac8";
-import { fxTapPulse } from "./pulse.js?v=2026.11.28.1-7917ac8";
-import { sustainPool, sustainActive } from "./sustain.js?v=2026.11.28.1-7917ac8";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.2-b8153ae";
+import { unlock } from "../audio/unlock.js?v=2026.11.28.2-b8153ae";
+import { activeKey, keyDegrees, keyRootName, suggestionKey } from "../keys.js?v=2026.11.28.2-b8153ae";
+import { paintKidChip } from "../kids.js?v=2026.11.28.2-b8153ae";
+import { paTwin, playAlongGo, playAlongChip } from "../songs/playalong.js?v=2026.11.28.2-b8153ae";
+import { setItemState, progSync, progDecorate, placeBadges } from "../songs/playback.js?v=2026.11.28.2-b8153ae";
+import { state, fingers, shared } from "../state.js?v=2026.11.28.2-b8153ae";
+import { Theory } from "../theory/index.js?v=2026.11.28.2-b8153ae";
+import { wrap12, blankExt, mapQuality } from "../theory/quality.js?v=2026.11.28.2-b8153ae";
+import { accSym } from "../theory/spelling.js?v=2026.11.28.2-b8153ae";
+import { paHintMiss } from "./hints.js?v=2026.11.28.2-b8153ae";
+import { kbSound, kidsSoloSpec, kbScheduleReset, kbCancelReset } from "./keyboard.js?v=2026.11.28.2-b8153ae";
+import { paintNextHint, paintProgActive, kidsGoldGo, kidsGoldPad } from "./next.js?v=2026.11.28.2-b8153ae";
+import { updateSymbol } from "./nowbox.js?v=2026.11.28.2-b8153ae";
+import { computeSpec, highlightMidisFromSpec, refreshHeld } from "./pads.js?v=2026.11.28.2-b8153ae";
+import { paintProg } from "./progbar.js?v=2026.11.28.2-b8153ae";
+import { fxTapPulse } from "./pulse.js?v=2026.11.28.2-b8153ae";
+import { sustainPool, sustainActive } from "./sustain.js?v=2026.11.28.2-b8153ae";
 const suggestTapAt = 0;   // last touch/pen tap on a Next chip (click de-dupe)
 var suggestSeq;
 

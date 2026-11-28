@@ -1,13 +1,13 @@
 // Two-row lyrics (uploaded songs) and Kids lyrics.
-import { KIDS_LYRICS } from "../songs/kids-songs.js?v=2026.11.28.1-7917ac8";
-import { prog, PROG_TEST, placeBadges } from "../songs/playback.js?v=2026.11.28.1-7917ac8";
-import { upA, upEsc } from "../songs/song.js?v=2026.11.28.1-7917ac8";
-import { upEv, upSym, upFlagged, upSecName } from "../songs/upload.js?v=2026.11.28.1-7917ac8";
-import { state, shared } from "../state.js?v=2026.11.28.1-7917ac8";
-import { secLyrics } from "../songs/fullchart.js?v=2026.11.28.1-7917ac8";
-import { paintSongBar } from "./songbar.js?v=2026.11.28.1-7917ac8";
-import { fitStrip } from "./strip.js?v=2026.11.28.1-7917ac8";
-import { sbCue, sbCueFor, sbChipLine } from "./songbar.js?v=2026.11.28.1-7917ac8";
+import { KIDS_LYRICS } from "../songs/kids-songs.js?v=2026.11.28.2-b8153ae";
+import { prog, PROG_TEST, placeBadges } from "../songs/playback.js?v=2026.11.28.2-b8153ae";
+import { upA, upEsc } from "../songs/song.js?v=2026.11.28.2-b8153ae";
+import { upEv, upSym, upFlagged, upSecName } from "../songs/upload.js?v=2026.11.28.2-b8153ae";
+import { state, shared } from "../state.js?v=2026.11.28.2-b8153ae";
+import { secLyrics } from "../songs/fullchart.js?v=2026.11.28.2-b8153ae";
+import { paintSongBar } from "./songbar.js?v=2026.11.28.2-b8153ae";
+import { fitStrip } from "./strip.js?v=2026.11.28.2-b8153ae";
+import { sbCue, sbCueFor, sbChipLine } from "./songbar.js?v=2026.11.28.2-b8153ae";
 // v95: full-mode two-row lyrics. Lines in play order from the song's chord / section / lyric-line map (no
 // word timing): event i is on the line the one-line bar would show for it (first line with a marker on
 // that chord, else the last line with a marker before it; -1 = the section's chords). A new entry starts
