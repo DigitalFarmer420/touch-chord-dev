@@ -1,29 +1,29 @@
 // The progression player: walk, Play song, step state, song key, progSet.
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.3-052cd87";
-import { unlock } from "../audio/unlock.js?v=2026.11.28.3-052cd87";
-import { activeKey, namePc, keyRootName, setKeySpell } from "../keys.js?v=2026.11.28.3-052cd87";
-import { stopPlayback } from "../loop.js?v=2026.11.28.3-052cd87";
-import { KIDS_SONG_KEY } from "./kids-songs.js?v=2026.11.28.3-052cd87";
-import { upSave } from "./library.js?v=2026.11.28.3-052cd87";
-import { magicReset, progBadge } from "./magic.js?v=2026.11.28.3-052cd87";
-import { PROG_BAR, PROGRESSIONS, progList, progSteps, sameChord, progIndexFor } from "./presets.js?v=2026.11.28.3-052cd87";
-import { progHold, progLockPick } from "./proghold.js?v=2026.11.28.3-052cd87";
-import { upInList, songTempo, paintUpNext, progLoopBar, upKeyApply, upKeyNow } from "./song.js?v=2026.11.28.3-052cd87";
-import { state, loop, scheduleSave, shared } from "../state.js?v=2026.11.28.3-052cd87";
-import { wrap12 } from "../theory/quality.js?v=2026.11.28.3-052cd87";
-import { paHintHide } from "../ui/hints.js?v=2026.11.28.3-052cd87";
-import { kbSound, kidsSoloSpec, kbScheduleReset } from "../ui/keyboard.js?v=2026.11.28.3-052cd87";
-import { paintNextHint, paintProgActive, magicHintClear } from "../ui/next.js?v=2026.11.28.3-052cd87";
-import { updateSymbol } from "../ui/nowbox.js?v=2026.11.28.3-052cd87";
-import { computeSpec, renderPads, highlightMidisFromSpec, PERCUSSIVE_SOUNDS, refreshHeld } from "../ui/pads.js?v=2026.11.28.3-052cd87";
-import { paintProg } from "../ui/progbar.js?v=2026.11.28.3-052cd87";
-import { fxStepPulse } from "../ui/pulse.js?v=2026.11.28.3-052cd87";
-import { clearSuggestPreview, STRIP_EXT, PREVIEW_MS, stripKey, applySuggestion, prettyAcc, stripLabel, wireStripTap, paintSuggestions, fitStrip } from "../ui/strip.js?v=2026.11.28.3-052cd87";
-import { songGridOn, scaleRowGutters, songRowsThatFit } from "./jam.js?v=2026.11.28.3-052cd87";
-import { layoutSongGrid, decorateSongGrid, songChordRows } from "../ui/songgrid.js?v=2026.11.28.3-052cd87";
-import { BADGE_SLOTS, badgeCenter, badgeInset } from "../ui/badgeslots.js?v=2026.11.28.3-052cd87";
-import { sustainPool } from "../ui/sustain.js?v=2026.11.28.3-052cd87";
-import { songIdentity, worldIdentity, resumeRule, barOffset, sameSong } from "./transport-policy.js?v=2026.11.28.3-052cd87";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.4-8cccfdc";
+import { unlock } from "../audio/unlock.js?v=2026.11.28.4-8cccfdc";
+import { activeKey, namePc, keyRootName, setKeySpell } from "../keys.js?v=2026.11.28.4-8cccfdc";
+import { stopPlayback } from "../loop.js?v=2026.11.28.4-8cccfdc";
+import { KIDS_SONG_KEY } from "./kids-songs.js?v=2026.11.28.4-8cccfdc";
+import { upSave } from "./library.js?v=2026.11.28.4-8cccfdc";
+import { magicReset, progBadge } from "./magic.js?v=2026.11.28.4-8cccfdc";
+import { PROG_BAR, PROGRESSIONS, progList, progSteps, sameChord, progIndexFor } from "./presets.js?v=2026.11.28.4-8cccfdc";
+import { progHold, progLockPick } from "./proghold.js?v=2026.11.28.4-8cccfdc";
+import { upInList, songTempo, paintUpNext, progLoopBar, upKeyApply, upKeyNow } from "./song.js?v=2026.11.28.4-8cccfdc";
+import { state, loop, scheduleSave, shared } from "../state.js?v=2026.11.28.4-8cccfdc";
+import { wrap12 } from "../theory/quality.js?v=2026.11.28.4-8cccfdc";
+import { paHintHide } from "../ui/hints.js?v=2026.11.28.4-8cccfdc";
+import { kbSound, kidsSoloSpec, kbScheduleReset } from "../ui/keyboard.js?v=2026.11.28.4-8cccfdc";
+import { paintNextHint, paintProgActive, magicHintClear } from "../ui/next.js?v=2026.11.28.4-8cccfdc";
+import { updateSymbol } from "../ui/nowbox.js?v=2026.11.28.4-8cccfdc";
+import { computeSpec, renderPads, highlightMidisFromSpec, PERCUSSIVE_SOUNDS, refreshHeld } from "../ui/pads.js?v=2026.11.28.4-8cccfdc";
+import { paintProg } from "../ui/progbar.js?v=2026.11.28.4-8cccfdc";
+import { fxStepPulse } from "../ui/pulse.js?v=2026.11.28.4-8cccfdc";
+import { clearSuggestPreview, STRIP_EXT, PREVIEW_MS, stripKey, applySuggestion, prettyAcc, stripLabel, wireStripTap, paintSuggestions, fitStrip } from "../ui/strip.js?v=2026.11.28.4-8cccfdc";
+import { songGridOn, scaleRowGutters, songRowsThatFit } from "./jam.js?v=2026.11.28.4-8cccfdc";
+import { layoutSongGrid, decorateSongGrid, songChordRows } from "../ui/songgrid.js?v=2026.11.28.4-8cccfdc";
+import { BADGE_SLOTS, badgeCenter, badgeInset } from "../ui/badgeslots.js?v=2026.11.28.4-8cccfdc";
+import { sustainPool } from "../ui/sustain.js?v=2026.11.28.4-8cccfdc";
+import { songIdentity, worldIdentity, resumeRule, barOffset, sameSong } from "./transport-policy.js?v=2026.11.28.4-8cccfdc";
 
 export const prog = { style: null, mode: null, keySig: null, key: null, idx: 0, list: [], steps: [], targets: [], badges: [], badgeOverflow: [], badgeReport: null,
   cur: -1, playing: false, paused: false, pauseSnap: null, walkHome: null, playTapAt: 0, timer: 0, si: 0, nextT: 0, groups: [], gid: 0, uiT: [], flashT: 0, log: [], tmp: 0, unplaced: 0, model: null,
@@ -234,12 +234,13 @@ export function progDecorate(el, model) {
     var gap = parseFloat(getComputedStyle(el).rowGap) || 0;
     return songRowsThatFit(el.clientHeight, 44, gap);
   })();
-  // Phone portrait: song buttons sit on the note columns, so the placed cells
-  // would close a gutter a song root still belongs in (hc 0 or 14). That shifts
-  // the white scale notes left and widens them. Landscape gutters do not follow
-  // this class, so they stay on the placed cells.
-  var phonePort = document.documentElement.classList.contains("lay-phone-port") && !document.documentElement.classList.contains("kv");
-  var gut = (songMode && phonePort) ? scaleRowGutters(model.chips, prog.steps) : { gutl: occ.some(function (o) { return o.hc === 0; }), gutr: occ.some(function (o) { return o.hc === 14; }) };
+  // Portrait (phone and iPad): song buttons sit on the note columns, so the
+  // placed cells would close a gutter a song root still belongs in (hc 0 or 14).
+  // That shifts the white scale notes left and widens them. Landscape gutters
+  // do not follow this class, so they stay on the placed cells.
+  var root = document.documentElement;
+  var portrait = !root.classList.contains("kv") && (root.classList.contains("lay-phone-port") || root.classList.contains("lay-pad-port"));
+  var gut = (songMode && portrait) ? scaleRowGutters(model.chips, prog.steps) : { gutl: occ.some(function (o) { return o.hc === 0; }), gutr: occ.some(function (o) { return o.hc === 14; }) };
   el.classList.toggle("gutl", gut.gutl);
   el.classList.toggle("gutr", gut.gutr);
   // v60: order badges only with Config > Progression numbers on (both modes; off by default).
