@@ -1,5 +1,5 @@
 // Scale degrees, roman numerals, degree chords.
-import { spellRoot, spellInterval } from "./spelling.js?v=2026.11.29.1-6f2122c";
+import { spellRoot, spellInterval } from "./spelling.js?v=2026.11.29.2-d579f84";
 
 var DEGREE_STEPS = {
   0: 0,

@@ -1,9 +1,9 @@
 // Jam extras: the chords offered beside a loaded song. Pure (no DOM).
 // A later idea, not built here: context-aware "best next moves" from the chord that is sounding.
-import { keyRootSpell } from "../keys.js?v=2026.11.29.1-6f2122c";
-import { scaleDegrees } from "../theory/keys.js?v=2026.11.29.1-6f2122c";
-import { wrap12, blankExt } from "../theory/quality.js?v=2026.11.29.1-6f2122c";
-import { spellRoot, noteName } from "../theory/spelling.js?v=2026.11.29.1-6f2122c";
+import { keyRootSpell } from "../keys.js?v=2026.11.29.2-d579f84";
+import { scaleDegrees } from "../theory/keys.js?v=2026.11.29.2-d579f84";
+import { wrap12, blankExt } from "../theory/quality.js?v=2026.11.29.2-d579f84";
+import { spellRoot, noteName } from "../theory/spelling.js?v=2026.11.29.2-d579f84";
 
 export const JAM_CAP = 6;
 var EXT_KEYS = ["six", "min7", "maj7", "nine", "sus2", "flat9", "sharp9", "thirteen", "over", "sharp5", "flat5"];
