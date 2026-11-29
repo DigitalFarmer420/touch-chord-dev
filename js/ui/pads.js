@@ -1,21 +1,21 @@
 // The chord keyboard: layout spec, pads / keys, pointer input, haptics, drawing. The touch-to-sound path (chord spec,
 // sounding fingers, release / lift, held refresh) lives in touch.js (no DOM); this file draws the keys and feeds it.
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.4-8cccfdc";
-import { unlock } from "../audio/unlock.js?v=2026.11.28.4-8cccfdc";
-import { modeKey, keyDegrees, activeKey, keyNoteName } from "../keys.js?v=2026.11.28.4-8cccfdc";
-import { paTwin, playAlongKey, playAlongGo } from "../songs/playalong.js?v=2026.11.28.4-8cccfdc";
-import { magic } from "../songs/playback.js?v=2026.11.28.4-8cccfdc";
-import { state, fingers, padsEl, shared } from "../state.js?v=2026.11.28.4-8cccfdc";
-import { Theory } from "../theory/index.js?v=2026.11.28.4-8cccfdc";
-import { accSym } from "../theory/spelling.js?v=2026.11.28.4-8cccfdc";
-import { playAlongKeyOk, paHintMiss } from "./hints.js?v=2026.11.28.4-8cccfdc";
-import { kbFullRange, kbWindowMode, kbKeyLayout, kbBorrowKey, kbChord, kbWantLow } from "./keyboard.js?v=2026.11.28.4-8cccfdc";
-import { paintNextHint, kidsGoldKey, kidsGoldGo } from "./next.js?v=2026.11.28.4-8cccfdc";
-import { updateSymbol } from "./nowbox.js?v=2026.11.28.4-8cccfdc";
-import { padPlayable } from "./sustain.js?v=2026.11.28.4-8cccfdc";
-import { keyOf, setTouchView, soundFinger, resoundHeldFinger, releaseFinger, liftFinger, kbKidsPtr, kbKidsUp } from "./touch.js?v=2026.11.28.4-8cccfdc";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.29.1-6f2122c";
+import { unlock } from "../audio/unlock.js?v=2026.11.29.1-6f2122c";
+import { modeKey, keyDegrees, activeKey, keyNoteName } from "../keys.js?v=2026.11.29.1-6f2122c";
+import { paTwin, playAlongKey, playAlongGo } from "../songs/playalong.js?v=2026.11.29.1-6f2122c";
+import { magic } from "../songs/playback.js?v=2026.11.29.1-6f2122c";
+import { state, fingers, padsEl, shared } from "../state.js?v=2026.11.29.1-6f2122c";
+import { Theory } from "../theory/index.js?v=2026.11.29.1-6f2122c";
+import { accSym } from "../theory/spelling.js?v=2026.11.29.1-6f2122c";
+import { playAlongKeyOk, paHintMiss } from "./hints.js?v=2026.11.29.1-6f2122c";
+import { kbFullRange, kbWindowMode, kbKeyLayout, kbBorrowKey, kbChord, kbWantLow } from "./keyboard.js?v=2026.11.29.1-6f2122c";
+import { paintNextHint, kidsGoldKey, kidsGoldGo } from "./next.js?v=2026.11.29.1-6f2122c";
+import { updateSymbol } from "./nowbox.js?v=2026.11.29.1-6f2122c";
+import { padPlayable } from "./sustain.js?v=2026.11.29.1-6f2122c";
+import { keyOf, setTouchView, soundFinger, resoundHeldFinger, releaseFinger, liftFinger, kbKidsPtr, kbKidsUp } from "./touch.js?v=2026.11.29.1-6f2122c";
 // Moved to touch.js in the split; re-exported so every importer of pads.js is unchanged.
-export { computeSpec, specFromFinger, paletteHeld, keyTapQuality, restoreKeyQuality, liftFinger, kbKidsPtr, PERCUSSIVE_SOUNDS, refreshHeld } from "./touch.js?v=2026.11.28.4-8cccfdc";
+export { computeSpec, specFromFinger, paletteHeld, keyTapQuality, restoreKeyQuality, liftFinger, kbKidsPtr, PERCUSSIVE_SOUNDS, refreshHeld } from "./touch.js?v=2026.11.29.1-6f2122c";
 
 export function eatMove(el) {
   el.addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });

@@ -1,12 +1,12 @@
 // Built-in progressions (PROGRESSIONS: every style + Kids songs) and their parsing.
-import { keyDegrees } from "../keys.js?v=2026.11.28.4-8cccfdc";
-import { upInList, upSteps } from "./song.js?v=2026.11.28.4-8cccfdc";
-import { upProgObj } from "./upload.js?v=2026.11.28.4-8cccfdc";
-import { state, shared } from "../state.js?v=2026.11.28.4-8cccfdc";
-import { Theory } from "../theory/index.js?v=2026.11.28.4-8cccfdc";
-import { wrap12, blankExt } from "../theory/quality.js?v=2026.11.28.4-8cccfdc";
-import { accSym } from "../theory/spelling.js?v=2026.11.28.4-8cccfdc";
-import { STRIP_QUAL, plainRootSpell } from "../ui/strip.js?v=2026.11.28.4-8cccfdc";
+import { keyDegrees } from "../keys.js?v=2026.11.29.1-6f2122c";
+import { upInList, upSteps } from "./song.js?v=2026.11.29.1-6f2122c";
+import { upProgObj } from "./upload.js?v=2026.11.29.1-6f2122c";
+import { state, shared } from "../state.js?v=2026.11.29.1-6f2122c";
+import { Theory } from "../theory/index.js?v=2026.11.29.1-6f2122c";
+import { wrap12, blankExt } from "../theory/quality.js?v=2026.11.29.1-6f2122c";
+import { accSym } from "../theory/spelling.js?v=2026.11.29.1-6f2122c";
+import { STRIP_QUAL, plainRootSpell } from "../ui/strip.js?v=2026.11.29.1-6f2122c";
 const PROG_BPM = 80;
 export var PROG_BAR;
 function P(name, s) { return { name: name, steps: s.split("|") }; }

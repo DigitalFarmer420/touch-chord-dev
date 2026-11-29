@@ -1,9 +1,9 @@
 // Register the offline service worker (feature-detected, not in the Android/Capacitor wrapper).
 // Install/wait behaviour is unchanged when a test query is present: the new worker waits for a
 // cold launch, or for window.tc.applyUpdate() when transport is not playing.
-import { BUILD_ID } from "./version.js?v=2026.11.28.4-8cccfdc";
-import { prog } from "./songs/playback.js?v=2026.11.28.4-8cccfdc";
-import { makeApplyUpdate, isNativeWrapper } from "./offline-update.js?v=2026.11.28.4-8cccfdc";
+import { BUILD_ID } from "./version.js?v=2026.11.29.1-6f2122c";
+import { prog } from "./songs/playback.js?v=2026.11.29.1-6f2122c";
+import { makeApplyUpdate, isNativeWrapper } from "./offline-update.js?v=2026.11.29.1-6f2122c";
 
 export function readTransportState() {
   if (typeof window !== "undefined" && window.__tcTest && typeof window.__tcTest.transport === "function") {

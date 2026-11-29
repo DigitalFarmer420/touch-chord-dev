@@ -1,6 +1,6 @@
 // Enharmonic / clean root spellings used by the UI.
-import { Theory } from "./index.js?v=2026.11.28.4-8cccfdc";
-import { wrap12 } from "./quality.js?v=2026.11.28.4-8cccfdc";
+import { Theory } from "./index.js?v=2026.11.29.1-6f2122c";
+import { wrap12 } from "./quality.js?v=2026.11.29.1-6f2122c";
 
 // The other single-accidental spelling of a root (E\u266d <-> D\u266f), or null.
 export function enharmonicSpell(rootPc, rs) {

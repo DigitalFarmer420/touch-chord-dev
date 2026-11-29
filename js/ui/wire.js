@@ -1,17 +1,17 @@
 // Main event wiring (wire()): style row, sound tiles, sliders, controls.
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.4-8cccfdc";
-import { unlock } from "../audio/unlock.js?v=2026.11.28.4-8cccfdc";
-import { modeKey, namePc, buildKeySel, setKeySpell } from "../keys.js?v=2026.11.28.4-8cccfdc";
-import { killLoopVoices, onRecord, onPlay, onClear, setBpm } from "../loop.js?v=2026.11.28.4-8cccfdc";
-import { magic, progStop, progPause, prog, progSet } from "../songs/playback.js?v=2026.11.28.4-8cccfdc";
-import { upInList } from "../songs/song.js?v=2026.11.28.4-8cccfdc";
-import { VOICINGS, state, loop, padsEl, shared } from "../state.js?v=2026.11.28.4-8cccfdc";
-import { applyStylePreset, enforceYogaDeepPaletteGate, setWarmth } from "../styles.js?v=2026.11.28.4-8cccfdc";
-import { paintKeyChip } from "./keychip.js?v=2026.11.28.4-8cccfdc";
-import { computeSpec, eatMove, renderPads, releaseFingers, onPadUp, refreshHeld } from "./pads.js?v=2026.11.28.4-8cccfdc";
-import { onPaletteDown, onPaletteUp, onTouchGone, setKeyModeState } from "./palette.js?v=2026.11.28.4-8cccfdc";
-import { paintSuggestions } from "./strip.js?v=2026.11.28.4-8cccfdc";
-import { paintSustainBtn, setSustain, wireSustain } from "./sustain.js?v=2026.11.28.4-8cccfdc";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.29.1-6f2122c";
+import { unlock } from "../audio/unlock.js?v=2026.11.29.1-6f2122c";
+import { modeKey, namePc, buildKeySel, setKeySpell } from "../keys.js?v=2026.11.29.1-6f2122c";
+import { killLoopVoices, onRecord, onPlay, onClear, setBpm } from "../loop.js?v=2026.11.29.1-6f2122c";
+import { magic, progStop, progPause, prog, progSet } from "../songs/playback.js?v=2026.11.29.1-6f2122c";
+import { upInList } from "../songs/song.js?v=2026.11.29.1-6f2122c";
+import { VOICINGS, state, loop, padsEl, shared } from "../state.js?v=2026.11.29.1-6f2122c";
+import { applyStylePreset, enforceYogaDeepPaletteGate, setWarmth } from "../styles.js?v=2026.11.29.1-6f2122c";
+import { paintKeyChip } from "./keychip.js?v=2026.11.29.1-6f2122c";
+import { computeSpec, eatMove, renderPads, releaseFingers, onPadUp, refreshHeld } from "./pads.js?v=2026.11.29.1-6f2122c";
+import { onPaletteDown, onPaletteUp, onTouchGone, setKeyModeState } from "./palette.js?v=2026.11.29.1-6f2122c";
+import { paintSuggestions } from "./strip.js?v=2026.11.29.1-6f2122c";
+import { paintSustainBtn, setSustain, wireSustain } from "./sustain.js?v=2026.11.29.1-6f2122c";
 
 export function wire() {
   var keySel = document.getElementById("keyRoot");

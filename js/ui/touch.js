@@ -2,18 +2,18 @@
 // (computeSpec / kbPlace), finger tracking, spec from a finger, sounding / re-sounding a finger, release / lift,
 // the held-chord refresh and the Kids pointer set. Any view (the grown-up keyboard in pads.js, the Kids piano)
 // calls soundFinger(pointerId, keyOf(...)) / liftFinger(pointerId), so sound and timing are the same everywhere.
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.4-8cccfdc";
-import { keyRootSpell, modeKey, activeKey, keyDegrees, maybeLockKey } from "../keys.js?v=2026.11.28.4-8cccfdc";
-import { finalizeOne, armPending } from "../loop.js?v=2026.11.28.4-8cccfdc";
-import { setItemState } from "../songs/playback.js?v=2026.11.28.4-8cccfdc";
-import { state, loop, fingers, shared } from "../state.js?v=2026.11.28.4-8cccfdc";
-import { Theory } from "../theory/index.js?v=2026.11.28.4-8cccfdc";
-import { hasDoubleAcc, plainToneName, enharmonicSpell } from "../theory/names.js?v=2026.11.28.4-8cccfdc";
-import { wrap12 } from "../theory/quality.js?v=2026.11.28.4-8cccfdc";
-import { kbFullMode, kbFullRange, kbWindowMode, kbKeyLayout, kidsTonic, kbChord, kbUpdate, kbScheduleReset } from "./keyboard.js?v=2026.11.28.4-8cccfdc";
-import { keyTapMidis, chipRootMidi, chipMidis, keyTapType } from "./kbmath.js?v=2026.11.28.4-8cccfdc";
-import { clearStripExt, clearSuggestPreview } from "./strip.js?v=2026.11.28.4-8cccfdc";
-import { sustainActive, poolFingerGroup } from "./sustain.js?v=2026.11.28.4-8cccfdc";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.29.1-6f2122c";
+import { keyRootSpell, modeKey, activeKey, keyDegrees, maybeLockKey } from "../keys.js?v=2026.11.29.1-6f2122c";
+import { finalizeOne, armPending } from "../loop.js?v=2026.11.29.1-6f2122c";
+import { setItemState } from "../songs/playback.js?v=2026.11.29.1-6f2122c";
+import { state, loop, fingers, shared } from "../state.js?v=2026.11.29.1-6f2122c";
+import { Theory } from "../theory/index.js?v=2026.11.29.1-6f2122c";
+import { hasDoubleAcc, plainToneName, enharmonicSpell } from "../theory/names.js?v=2026.11.29.1-6f2122c";
+import { wrap12 } from "../theory/quality.js?v=2026.11.29.1-6f2122c";
+import { kbFullMode, kbFullRange, kbWindowMode, kbKeyLayout, kidsTonic, kbChord, kbUpdate, kbScheduleReset } from "./keyboard.js?v=2026.11.29.1-6f2122c";
+import { keyTapMidis, chipRootMidi, chipMidis, keyTapType } from "./kbmath.js?v=2026.11.29.1-6f2122c";
+import { clearStripExt, clearSuggestPreview } from "./strip.js?v=2026.11.29.1-6f2122c";
+import { sustainActive, poolFingerGroup } from "./sustain.js?v=2026.11.29.1-6f2122c";
 
 // The touched key as plain data (from a key element's data-* and its playable state), so any view can sound it.
 export function keyOf(id, pc, midi, degree, borrow, playable) {

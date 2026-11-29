@@ -1,16 +1,16 @@
 // Magic Next (one chord per tap).
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.4-8cccfdc";
-import { magic, progStop, prog, PROG_TEST, progLockKey, progPauseMoveTo, progWalkFollow } from "./playback.js?v=2026.11.28.4-8cccfdc";
-import { sameChord } from "./presets.js?v=2026.11.28.4-8cccfdc";
-import { progRingSec } from "./song.js?v=2026.11.28.4-8cccfdc";
-import { state, shared } from "../state.js?v=2026.11.28.4-8cccfdc";
-import { wrap12 } from "../theory/quality.js?v=2026.11.28.4-8cccfdc";
-import { paHintAdvanced } from "../ui/hints.js?v=2026.11.28.4-8cccfdc";
-import { paintNextHint, paintProgActive, magicHintClear } from "../ui/next.js?v=2026.11.28.4-8cccfdc";
-import { paintProg } from "../ui/progbar.js?v=2026.11.28.4-8cccfdc";
-import { fxStepPulse } from "../ui/pulse.js?v=2026.11.28.4-8cccfdc";
-import { clearSuggestPreview, applySuggestion, stripLabel } from "../ui/strip.js?v=2026.11.28.4-8cccfdc";
-import { sustainPool } from "../ui/sustain.js?v=2026.11.28.4-8cccfdc";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.29.1-6f2122c";
+import { magic, progStop, prog, PROG_TEST, progLockKey, progPauseMoveTo, progWalkFollow } from "./playback.js?v=2026.11.29.1-6f2122c";
+import { sameChord } from "./presets.js?v=2026.11.29.1-6f2122c";
+import { progRingSec } from "./song.js?v=2026.11.29.1-6f2122c";
+import { state, shared } from "../state.js?v=2026.11.29.1-6f2122c";
+import { wrap12 } from "../theory/quality.js?v=2026.11.29.1-6f2122c";
+import { paHintAdvanced } from "../ui/hints.js?v=2026.11.29.1-6f2122c";
+import { paintNextHint, paintProgActive, magicHintClear } from "../ui/next.js?v=2026.11.29.1-6f2122c";
+import { paintProg } from "../ui/progbar.js?v=2026.11.29.1-6f2122c";
+import { fxStepPulse } from "../ui/pulse.js?v=2026.11.29.1-6f2122c";
+import { clearSuggestPreview, applySuggestion, stripLabel } from "../ui/strip.js?v=2026.11.29.1-6f2122c";
+import { sustainPool } from "../ui/sustain.js?v=2026.11.29.1-6f2122c";
 // v68: magic Next. Each tap plays ONE chord: the first N taps walk the progression in order
 // (1 bar each at the style's BPM), then each tap is a random chord from the board (never the
 // same twice in a row, weighted toward strong moves), every 4th or 8th one the home chord for

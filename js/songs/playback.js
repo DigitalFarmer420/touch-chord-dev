@@ -1,29 +1,29 @@
 // The progression player: walk, Play song, step state, song key, progSet.
-import { api as ChordAudio } from "../audio/index.js?v=2026.11.28.4-8cccfdc";
-import { unlock } from "../audio/unlock.js?v=2026.11.28.4-8cccfdc";
-import { activeKey, namePc, keyRootName, setKeySpell } from "../keys.js?v=2026.11.28.4-8cccfdc";
-import { stopPlayback } from "../loop.js?v=2026.11.28.4-8cccfdc";
-import { KIDS_SONG_KEY } from "./kids-songs.js?v=2026.11.28.4-8cccfdc";
-import { upSave } from "./library.js?v=2026.11.28.4-8cccfdc";
-import { magicReset, progBadge } from "./magic.js?v=2026.11.28.4-8cccfdc";
-import { PROG_BAR, PROGRESSIONS, progList, progSteps, sameChord, progIndexFor } from "./presets.js?v=2026.11.28.4-8cccfdc";
-import { progHold, progLockPick } from "./proghold.js?v=2026.11.28.4-8cccfdc";
-import { upInList, songTempo, paintUpNext, progLoopBar, upKeyApply, upKeyNow } from "./song.js?v=2026.11.28.4-8cccfdc";
-import { state, loop, scheduleSave, shared } from "../state.js?v=2026.11.28.4-8cccfdc";
-import { wrap12 } from "../theory/quality.js?v=2026.11.28.4-8cccfdc";
-import { paHintHide } from "../ui/hints.js?v=2026.11.28.4-8cccfdc";
-import { kbSound, kidsSoloSpec, kbScheduleReset } from "../ui/keyboard.js?v=2026.11.28.4-8cccfdc";
-import { paintNextHint, paintProgActive, magicHintClear } from "../ui/next.js?v=2026.11.28.4-8cccfdc";
-import { updateSymbol } from "../ui/nowbox.js?v=2026.11.28.4-8cccfdc";
-import { computeSpec, renderPads, highlightMidisFromSpec, PERCUSSIVE_SOUNDS, refreshHeld } from "../ui/pads.js?v=2026.11.28.4-8cccfdc";
-import { paintProg } from "../ui/progbar.js?v=2026.11.28.4-8cccfdc";
-import { fxStepPulse } from "../ui/pulse.js?v=2026.11.28.4-8cccfdc";
-import { clearSuggestPreview, STRIP_EXT, PREVIEW_MS, stripKey, applySuggestion, prettyAcc, stripLabel, wireStripTap, paintSuggestions, fitStrip } from "../ui/strip.js?v=2026.11.28.4-8cccfdc";
-import { songGridOn, scaleRowGutters, songRowsThatFit } from "./jam.js?v=2026.11.28.4-8cccfdc";
-import { layoutSongGrid, decorateSongGrid, songChordRows } from "../ui/songgrid.js?v=2026.11.28.4-8cccfdc";
-import { BADGE_SLOTS, badgeCenter, badgeInset } from "../ui/badgeslots.js?v=2026.11.28.4-8cccfdc";
-import { sustainPool } from "../ui/sustain.js?v=2026.11.28.4-8cccfdc";
-import { songIdentity, worldIdentity, resumeRule, barOffset, sameSong } from "./transport-policy.js?v=2026.11.28.4-8cccfdc";
+import { api as ChordAudio } from "../audio/index.js?v=2026.11.29.1-6f2122c";
+import { unlock } from "../audio/unlock.js?v=2026.11.29.1-6f2122c";
+import { activeKey, namePc, keyRootName, setKeySpell } from "../keys.js?v=2026.11.29.1-6f2122c";
+import { stopPlayback } from "../loop.js?v=2026.11.29.1-6f2122c";
+import { KIDS_SONG_KEY } from "./kids-songs.js?v=2026.11.29.1-6f2122c";
+import { upSave } from "./library.js?v=2026.11.29.1-6f2122c";
+import { magicReset, progBadge } from "./magic.js?v=2026.11.29.1-6f2122c";
+import { PROG_BAR, PROGRESSIONS, progList, progSteps, sameChord, progIndexFor } from "./presets.js?v=2026.11.29.1-6f2122c";
+import { progHold, progLockPick } from "./proghold.js?v=2026.11.29.1-6f2122c";
+import { upInList, songTempo, paintUpNext, progLoopBar, upKeyApply, upKeyNow } from "./song.js?v=2026.11.29.1-6f2122c";
+import { state, loop, scheduleSave, shared } from "../state.js?v=2026.11.29.1-6f2122c";
+import { wrap12 } from "../theory/quality.js?v=2026.11.29.1-6f2122c";
+import { paHintHide } from "../ui/hints.js?v=2026.11.29.1-6f2122c";
+import { kbSound, kidsSoloSpec, kbScheduleReset } from "../ui/keyboard.js?v=2026.11.29.1-6f2122c";
+import { paintNextHint, paintProgActive, magicHintClear } from "../ui/next.js?v=2026.11.29.1-6f2122c";
+import { updateSymbol } from "../ui/nowbox.js?v=2026.11.29.1-6f2122c";
+import { computeSpec, renderPads, highlightMidisFromSpec, PERCUSSIVE_SOUNDS, refreshHeld } from "../ui/pads.js?v=2026.11.29.1-6f2122c";
+import { paintProg } from "../ui/progbar.js?v=2026.11.29.1-6f2122c";
+import { fxStepPulse } from "../ui/pulse.js?v=2026.11.29.1-6f2122c";
+import { clearSuggestPreview, STRIP_EXT, PREVIEW_MS, stripKey, applySuggestion, prettyAcc, stripLabel, wireStripTap, paintSuggestions, fitStrip } from "../ui/strip.js?v=2026.11.29.1-6f2122c";
+import { songGridOn, scaleRowGutters, songRowsThatFit, songChipFace } from "./jam.js?v=2026.11.29.1-6f2122c";
+import { layoutSongGrid, decorateSongGrid, songChordRows } from "../ui/songgrid.js?v=2026.11.29.1-6f2122c";
+import { BADGE_SLOTS, badgeCenter, badgeInset } from "../ui/badgeslots.js?v=2026.11.29.1-6f2122c";
+import { sustainPool } from "../ui/sustain.js?v=2026.11.29.1-6f2122c";
+import { songIdentity, worldIdentity, resumeRule, barOffset, sameSong } from "./transport-policy.js?v=2026.11.29.1-6f2122c";
 
 export const prog = { style: null, mode: null, keySig: null, key: null, idx: 0, list: [], steps: [], targets: [], badges: [], badgeOverflow: [], badgeReport: null,
   cur: -1, playing: false, paused: false, pauseSnap: null, walkHome: null, playTapAt: 0, timer: 0, si: 0, nextT: 0, groups: [], gid: 0, uiT: [], flashT: 0, log: [], tmp: 0, unplaced: 0, model: null,
@@ -188,10 +188,11 @@ export function progDecorate(el, model) {
       }
       if (!row) { row = s.row; prog.unplaced++; }
       occ.push({ row: row, hc: hc });
-      var cls = s.row === "bright" ? "color" : s.row === "happy" ? "major" : s.row === "sad" ? "minor" : "tension";
+      var songFace = (p && p.up) ? songChipFace(s) : null;
+      var cls = songFace ? songFace.mood : (s.row === "bright" ? "color" : s.row === "happy" ? "major" : s.row === "sad" ? "minor" : "tension");
       var b = document.createElement("button");
       b.type = "button";
-      b.className = "ss-chip tmp borrowed " + cls + " r-" + ROWN[row] + (hc % 2 === 0 ? " half" : "");
+      b.className = "ss-chip tmp" + ((songFace ? songFace.borrowed : true) ? " borrowed" : "") + " " + cls + " r-" + ROWN[row] + (hc % 2 === 0 ? " half" : "");
       b.style.gridRow = ROWN[row];
       b.style.gridColumn = (2 + hc) + " / span 2";
       var lab = stripLabel(s.item), rn = prettyAcc(s.item.rootName);

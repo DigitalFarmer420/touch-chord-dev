@@ -1,15 +1,15 @@
 // Next-chord marks: lookahead, next hint arrow, Kids gold pad / key.
-import { paintKidChip } from "../kids.js?v=2026.11.28.4-8cccfdc";
-import { magicTarget, magicQueue, magicAdvance } from "../songs/magic.js?v=2026.11.28.4-8cccfdc";
-import { magic, setItemState, prog, PROG_TEST, progPlayStart } from "../songs/playback.js?v=2026.11.28.4-8cccfdc";
-import { upSelected, upNextStep } from "../songs/song.js?v=2026.11.28.4-8cccfdc";
-import { state, padsEl } from "../state.js?v=2026.11.28.4-8cccfdc";
-import { wrap12 } from "../theory/quality.js?v=2026.11.28.4-8cccfdc";
-import { kbUpdate, kidsSoloSpec } from "./keyboard.js?v=2026.11.28.4-8cccfdc";
-import { paintKidsLyr } from "./lyrics.js?v=2026.11.28.4-8cccfdc";
-import { computeSpec, highlightMidisFromSpec } from "./pads.js?v=2026.11.28.4-8cccfdc";
-import { kidsTapPulse, kidsTapLog } from "./pulse.js?v=2026.11.28.4-8cccfdc";
-import { paintSongBar } from "./songbar.js?v=2026.11.28.4-8cccfdc";
+import { paintKidChip } from "../kids.js?v=2026.11.29.1-6f2122c";
+import { magicTarget, magicQueue, magicAdvance } from "../songs/magic.js?v=2026.11.29.1-6f2122c";
+import { magic, setItemState, prog, PROG_TEST, progPlayStart } from "../songs/playback.js?v=2026.11.29.1-6f2122c";
+import { upSelected, upNextStep } from "../songs/song.js?v=2026.11.29.1-6f2122c";
+import { state, padsEl } from "../state.js?v=2026.11.29.1-6f2122c";
+import { wrap12 } from "../theory/quality.js?v=2026.11.29.1-6f2122c";
+import { kbUpdate, kidsSoloSpec } from "./keyboard.js?v=2026.11.29.1-6f2122c";
+import { paintKidsLyr } from "./lyrics.js?v=2026.11.29.1-6f2122c";
+import { computeSpec, highlightMidisFromSpec } from "./pads.js?v=2026.11.29.1-6f2122c";
+import { kidsTapPulse, kidsTapLog } from "./pulse.js?v=2026.11.29.1-6f2122c";
+import { paintSongBar } from "./songbar.js?v=2026.11.29.1-6f2122c";
 // v99: full mode (not Kids, not Simple, not an uploaded song, which has its own next-chord outline):
 // mark the grid cell of the chord Play would sound right now. Stopped: Play starts at step 1. Playing: the
 // step after the lit one (none in the random part after one pass). No mark when that step has no grid

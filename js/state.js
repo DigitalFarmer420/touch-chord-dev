@@ -1,7 +1,7 @@
 // One shared app state: `state` (chord / key / style / settings), `loop` (phrase loop), `shared` (mutable values more than one module writes) and persistence (localStorage keys unchanged from v112.3: touchChord.settings.v1, see STORE_KEY).
-import { validKeyName, defaultKeyName } from "./keys.js?v=2026.11.28.4-8cccfdc";
-import { WARMTH_DEFAULT, clampWarmth } from "./styles.js?v=2026.11.28.4-8cccfdc";
-import { Theory } from "./theory/index.js?v=2026.11.28.4-8cccfdc";
+import { validKeyName, defaultKeyName } from "./keys.js?v=2026.11.29.1-6f2122c";
+import { WARMTH_DEFAULT, clampWarmth } from "./styles.js?v=2026.11.29.1-6f2122c";
+import { Theory } from "./theory/index.js?v=2026.11.29.1-6f2122c";
 
 // Shared mutable app state: the variables that more than one module writes. Read/write them as shared.<name>.
 export const shared = {
