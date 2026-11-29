@@ -1,15 +1,15 @@
 // Applies loaded settings to the UI (applySettings, markOn) and the toast.
-import { api as ChordAudio } from "./audio/index.js?v=2026.11.29.12-d5cc15a";
-import { syncKeySel } from "./keys.js?v=2026.11.29.12-d5cc15a";
-import { setBpm } from "./loop.js?v=2026.11.29.12-d5cc15a";
-import { VOICINGS, state, shared } from "./state.js?v=2026.11.29.12-d5cc15a";
-import { Theory } from "./theory/index.js?v=2026.11.29.12-d5cc15a";
-import { applyStylePreset, enforceYogaDeepPaletteGate, setWarmth, styleTrim } from "./styles.js?v=2026.11.29.12-d5cc15a";
-import { paintProgNumsBtn, paintPlayAlongBtn, setVolume, setBand } from "./ui/gear.js?v=2026.11.29.12-d5cc15a";
-import { paintSimple } from "./ui/layout.js?v=2026.11.29.12-d5cc15a";
-import { setKeyModeState } from "./ui/palette.js?v=2026.11.29.12-d5cc15a";
-import { dumpSustain, paintSustainBtn } from "./ui/sustain.js?v=2026.11.29.12-d5cc15a";
-import { lookApplyNow } from "./ui/look.js?v=2026.11.29.12-d5cc15a";
+import { api as ChordAudio } from "./audio/index.js?v=2026.11.29.13-b002481";
+import { syncKeySel } from "./keys.js?v=2026.11.29.13-b002481";
+import { setBpm } from "./loop.js?v=2026.11.29.13-b002481";
+import { VOICINGS, state, shared } from "./state.js?v=2026.11.29.13-b002481";
+import { Theory } from "./theory/index.js?v=2026.11.29.13-b002481";
+import { applyStylePreset, enforceYogaDeepPaletteGate, setWarmth, styleTrim } from "./styles.js?v=2026.11.29.13-b002481";
+import { paintProgNumsBtn, paintPlayAlongBtn, setVolume, setBand } from "./ui/gear.js?v=2026.11.29.13-b002481";
+import { paintSimple } from "./ui/layout.js?v=2026.11.29.13-b002481";
+import { setKeyModeState } from "./ui/palette.js?v=2026.11.29.13-b002481";
+import { dumpSustain, paintSustainBtn } from "./ui/sustain.js?v=2026.11.29.13-b002481";
+import { lookApplyNow } from "./ui/look.js?v=2026.11.29.13-b002481";
 
 // N20 PR-A (Simple phone portrait): the style chips sit on one scrolling line. Scroll the picked chip fully into
 // view, clear of the 20 px right fade, after settings load, on a style pick, on resize / rotation and on entering
