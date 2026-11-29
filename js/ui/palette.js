@@ -1,9 +1,9 @@
 // Chord types / extensions palette holds.
-import { keyRootSpell, modeKey, keyDegrees } from "../keys.js?v=2026.11.29.7-c83e0d1";
-import { state, shared } from "../state.js?v=2026.11.29.7-c83e0d1";
-import { Theory } from "../theory/index.js?v=2026.11.29.7-c83e0d1";
-import { releaseFingers, liftFinger, refreshHeld, restoreKeyQuality } from "./pads.js?v=2026.11.29.7-c83e0d1";
-import { clearStripExt } from "./strip.js?v=2026.11.29.7-c83e0d1";
+import { keyRootSpell, modeKey, keyDegrees } from "../keys.js?v=2026.11.29.8-92e16c0";
+import { state, shared } from "../state.js?v=2026.11.29.8-92e16c0";
+import { Theory } from "../theory/index.js?v=2026.11.29.8-92e16c0";
+import { releaseFingers, liftFinger, refreshHeld, restoreKeyQuality } from "./pads.js?v=2026.11.29.8-92e16c0";
+import { clearStripExt } from "./strip.js?v=2026.11.29.8-92e16c0";
 
 export function typeHeld(name) {
   for (var id in shared.paletteHolds) {

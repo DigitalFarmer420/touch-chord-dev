@@ -1,5 +1,5 @@
 // Chord quality mapping (type + extensions) and pitch-class helpers.
-import { shared } from "../state.js?v=2026.11.29.7-c83e0d1";
+import { shared } from "../state.js?v=2026.11.29.8-92e16c0";
 
 
 
