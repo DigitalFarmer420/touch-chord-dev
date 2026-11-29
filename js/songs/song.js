@@ -1,20 +1,20 @@
 // The loaded uploaded song: steps, key, lock, next step.
-import { unlock } from "../audio/unlock.js?v=2026.11.29.10-7b737c5";
-import { keyDegrees, SPELL_LI, namePc, keyRootName } from "../keys.js?v=2026.11.29.10-7b737c5";
-import { upSave, LIB_MAX, libFind, libId } from "./library.js?v=2026.11.29.10-7b737c5";
-import { progBadge } from "./magic.js?v=2026.11.29.10-7b737c5";
-import { magic, progStop, prog, progSet, applySongKey, progRedecorate } from "./playback.js?v=2026.11.29.10-7b737c5";
-import { PROG_BAR } from "./presets.js?v=2026.11.29.10-7b737c5";
-import { upStep, upCheck, upBuild, upEv, upSym, upParseChord } from "./upload.js?v=2026.11.29.10-7b737c5";
-import { state, shared } from "../state.js?v=2026.11.29.10-7b737c5";
-import { wrap12 } from "../theory/quality.js?v=2026.11.29.10-7b737c5";
-import { accSym } from "../theory/spelling.js?v=2026.11.29.10-7b737c5";
-import { nxMarkSoon } from "../ui/next.js?v=2026.11.29.10-7b737c5";
-import { computeSpec } from "../ui/pads.js?v=2026.11.29.10-7b737c5";
-import { paintProg } from "../ui/progbar.js?v=2026.11.29.10-7b737c5";
-import { paintSongBar } from "../ui/songbar.js?v=2026.11.29.10-7b737c5";
-import { paintSuggestions } from "../ui/strip.js?v=2026.11.29.10-7b737c5";
-import { paintUpload } from "../ui/upload-dialog.js?v=2026.11.29.10-7b737c5";
+import { unlock } from "../audio/unlock.js?v=2026.11.29.12-d5cc15a";
+import { keyDegrees, SPELL_LI, namePc, keyRootName } from "../keys.js?v=2026.11.29.12-d5cc15a";
+import { upSave, LIB_MAX, libFind, libId } from "./library.js?v=2026.11.29.12-d5cc15a";
+import { progBadge } from "./magic.js?v=2026.11.29.12-d5cc15a";
+import { magic, progStop, prog, progSet, applySongKey, progRedecorate } from "./playback.js?v=2026.11.29.12-d5cc15a";
+import { PROG_BAR } from "./presets.js?v=2026.11.29.12-d5cc15a";
+import { upStep, upCheck, upBuild, upEv, upSym, upParseChord } from "./upload.js?v=2026.11.29.12-d5cc15a";
+import { state, shared } from "../state.js?v=2026.11.29.12-d5cc15a";
+import { wrap12 } from "../theory/quality.js?v=2026.11.29.12-d5cc15a";
+import { accSym } from "../theory/spelling.js?v=2026.11.29.12-d5cc15a";
+import { nxMarkSoon } from "../ui/next.js?v=2026.11.29.12-d5cc15a";
+import { computeSpec } from "../ui/pads.js?v=2026.11.29.12-d5cc15a";
+import { paintProg } from "../ui/progbar.js?v=2026.11.29.12-d5cc15a";
+import { paintSongBar } from "../ui/songbar.js?v=2026.11.29.12-d5cc15a";
+import { paintSuggestions } from "../ui/strip.js?v=2026.11.29.12-d5cc15a";
+import { paintUpload } from "../ui/upload-dialog.js?v=2026.11.29.12-d5cc15a";
 // Shown in full mode only, never for Kids (Kids plays its own songs).
 // v73: a LOCKED song also stays in Simple (Next / Play keep walking it; the song bar / Upload stay hidden there).
 export function upInList() { return !!shared.U && state.style !== "kids" && (!state.simple || !!shared.U.locked); }
@@ -76,6 +76,7 @@ export function upPlaceLock() {
   lk.title = lock ? "Song chords locked: tap to unlock" : "Lock the song chords";
   lk.style.top = bar.offsetTop + "px";
   lk.style.height = bar.offsetHeight + "px";
+  lk.style.maxHeight = bar.offsetHeight + "px";
   lk.style.right = Math.max(0, bar.offsetParent ? bar.offsetParent.clientWidth - bar.offsetLeft - bar.offsetWidth : 0) + "px";
   bar.style.paddingRight = (lk.offsetWidth + 6) + "px";
 }
