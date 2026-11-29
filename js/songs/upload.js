@@ -1,16 +1,17 @@
 // Upload: AI prompt text, schema, answer parsing and validation, load flow.
-import { keyDegrees, SPELL_LI } from "../keys.js?v=2026.11.29.2-d579f84";
-import { upSave, LIB_MAX, libKey, libFind, libId, libWrite, paintLib } from "./library.js?v=2026.11.29.2-d579f84";
-import { progStop, progSet } from "./playback.js?v=2026.11.29.2-d579f84";
-import { upSelected, upKeyApply, upSelect, upStoreCopy, upLoadOne } from "./song.js?v=2026.11.29.2-d579f84";
-import { state, shared } from "../state.js?v=2026.11.29.2-d579f84";
-import { Theory } from "../theory/index.js?v=2026.11.29.2-d579f84";
-import { wrap12 } from "../theory/quality.js?v=2026.11.29.2-d579f84";
-import { repairJson, tidyChord, is13, from13 } from "./normalize.js?v=2026.11.29.2-d579f84";
-import { normalizeAiPaste, normalizeAiVersion } from "./aipaste.js?v=2026.11.29.2-d579f84";
-import { upFullSecs } from "./fullchart.js?v=2026.11.29.2-d579f84";
-import { computeSpec } from "../ui/pads.js?v=2026.11.29.2-d579f84";
-import { paintSuggestions } from "../ui/strip.js?v=2026.11.29.2-d579f84";
+import { keyDegrees, SPELL_LI } from "../keys.js?v=2026.11.29.3-a962720";
+import { upSave, LIB_MAX, libKey, libFind, libId, libWrite, paintLib } from "./library.js?v=2026.11.29.3-a962720";
+import { rootColumn } from "./jam.js?v=2026.11.29.3-a962720";
+import { progStop, progSet } from "./playback.js?v=2026.11.29.3-a962720";
+import { upSelected, upKeyApply, upSelect, upStoreCopy, upLoadOne } from "./song.js?v=2026.11.29.3-a962720";
+import { state, shared } from "../state.js?v=2026.11.29.3-a962720";
+import { Theory } from "../theory/index.js?v=2026.11.29.3-a962720";
+import { wrap12 } from "../theory/quality.js?v=2026.11.29.3-a962720";
+import { repairJson, tidyChord, is13, from13 } from "./normalize.js?v=2026.11.29.3-a962720";
+import { normalizeAiPaste, normalizeAiVersion } from "./aipaste.js?v=2026.11.29.3-a962720";
+import { upFullSecs } from "./fullchart.js?v=2026.11.29.3-a962720";
+import { computeSpec } from "../ui/pads.js?v=2026.11.29.3-a962720";
+import { paintSuggestions } from "../ui/strip.js?v=2026.11.29.3-a962720";
 
 // ===== Song Upload (full mode only) =====
 // Contract: contract/song-contract.schema.json (embedded below as #songSchemaJson, copied to the
@@ -100,7 +101,7 @@ export function upStep(key, sym, bars, ei, fb) {
   if (c.ext.over) tonePcs.push(wrap12(c.pc + c.ext.over));
   var diatonic = tonePcs.every(function (x) { return inKey[x]; });
   var ni = rowPcs.indexOf(c.pc);
-  var hc = ni >= 0 ? 1 + 2 * ni : 2 * rowPcs.filter(function (x) { return x < c.pc; }).length;
+  var hc = rootColumn(c.pc, rowPcs);
   var d = null, acc = "";
   kdegs.forEach(function (k) { if (!d && k.pc === c.pc) d = k; });
   if (!d) kdegs.forEach(function (k) { if (!d && k.pc === wrap12(c.pc + 1)) { d = k; acc = "\u266d"; } });
