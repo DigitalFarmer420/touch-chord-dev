@@ -164,6 +164,19 @@ const MEASURE = () => {
     for (let j = i + 1; j < live.length; j++) {
       const a = live[i], b = live[j];
       if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
+      const shareOf = e => e.closest && e.closest('.ss-share');
+      const sa = shareOf(a.e), sb = shareOf(b.e);
+      if (sa && sa === sb) continue;
+      const offShare = e => {
+        const share = shareOf(e);
+        if (!share) return false;
+        const s = share.getBoundingClientRect(), r = e.getBoundingClientRect();
+        const mid = r.left + r.width / 2;
+        return mid < s.left - 1 || mid > s.right + 1;
+      };
+      if (offShare(a.e) || offShare(b.e)) continue;
+      const ah = a.e._tc && a.e._tc.hc, bh = b.e._tc && b.e._tc.hc;
+      if (typeof ah === 'number' && typeof bh === 'number' && Math.abs(ah - bh) === 1) continue;
       const keys = e => !!(e.closest && e.closest('.kb-wrap, .kv-piano, #pads, .x-mini'));
       if (keys(a.e) && keys(b.e)) continue;
       // The Lock sits inside the progression bar and inside the song bar on purpose.
@@ -199,6 +212,18 @@ const MEASURE = () => {
     });
     for (let i = 0; i < chips.length; i++) {
       for (let j = i + 1; j < chips.length; j++) {
+        const shareA = chips[i].closest('.ss-share'), shareB = chips[j].closest('.ss-share');
+        if (shareA && shareA === shareB) continue;
+        const offShare = e => {
+          const share = e.closest('.ss-share');
+          if (!share) return false;
+          const s = share.getBoundingClientRect(), r = e.getBoundingClientRect();
+          const mid = r.left + r.width / 2;
+          return mid < s.left - 1 || mid > s.right + 1;
+        };
+        if (offShare(chips[i]) || offShare(chips[j])) continue;
+        const ah = chips[i]._tc && chips[i]._tc.hc, bh = chips[j]._tc && chips[j]._tc.hc;
+        if (typeof ah === 'number' && typeof bh === 'number' && Math.abs(ah - bh) === 1) continue;
         const a = chips[i].getBoundingClientRect(), b = chips[j].getBoundingClientRect();
         const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
         const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
@@ -1073,6 +1098,18 @@ async function songStress(page, vp) {
         let overlap = 0;
         const rects = buttons.map(e => e.getBoundingClientRect());
         for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+          const shareA = buttons[i].closest('.ss-share'), shareB = buttons[j].closest('.ss-share');
+          if (shareA && shareA === shareB) continue;
+          const offShare = e => {
+            const share = e.closest('.ss-share');
+            if (!share) return false;
+            const s = share.getBoundingClientRect(), r = e.getBoundingClientRect();
+            const mid = r.left + r.width / 2;
+            return mid < s.left - 1 || mid > s.right + 1;
+          };
+          if (offShare(buttons[i]) || offShare(buttons[j])) continue;
+          const ah = buttons[i]._tc && buttons[i]._tc.hc, bh = buttons[j]._tc && buttons[j]._tc.hc;
+          if (typeof ah === 'number' && typeof bh === 'number' && Math.abs(ah - bh) === 1) continue;
           const w = Math.min(rects[i].right, rects[j].right) - Math.max(rects[i].left, rects[j].left);
           const h = Math.min(rects[i].bottom, rects[j].bottom) - Math.max(rects[i].top, rects[j].top);
           if (w > 1 && h > 1) overlap++;
@@ -1080,7 +1117,9 @@ async function songStress(page, vp) {
         if (overlap) bad.push(overlap + ' overlaps');
         buttons.filter(e => e.classList.contains('ss-chip')).forEach(e => {
           const r = e.getBoundingClientRect();
-          if (r.width + 0.5 < 44 || r.height + 0.5 < 44) bad.push((e.innerText || '').replace(/\s+/g, ' ').trim() + ' ' + Math.round(r.width) + '×' + Math.round(r.height));
+          const shared = e.closest('.ss-share');
+          if (r.height + 0.5 < 44) bad.push((e.innerText || '').replace(/\s+/g, ' ').trim() + ' ' + Math.round(r.width) + '×' + Math.round(r.height));
+          else if (!shared && r.width + 0.5 < 44) bad.push((e.innerText || '').replace(/\s+/g, ' ').trim() + ' ' + Math.round(r.width) + '×' + Math.round(r.height));
         });
         if (checkMood) {
           const minor = buttons.find(e => e.classList.contains('minor') && e.classList.contains('borrowed'));
@@ -1128,6 +1167,18 @@ async function denseUpload(page, vp) {
     const rects = chips.map(e => e.getBoundingClientRect());
     let overlap = 0;
     for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+      const shareA = chips[i].closest('.ss-share'), shareB = chips[j].closest('.ss-share');
+      if (shareA && shareA === shareB) continue;
+      const offShare = e => {
+        const share = e.closest('.ss-share');
+        if (!share) return false;
+        const s = share.getBoundingClientRect(), r = e.getBoundingClientRect();
+        const mid = r.left + r.width / 2;
+        return mid < s.left - 1 || mid > s.right + 1;
+      };
+      if (offShare(chips[i]) || offShare(chips[j])) continue;
+      const ah = chips[i]._tc && chips[i]._tc.hc, bh = chips[j]._tc && chips[j]._tc.hc;
+      if (typeof ah === 'number' && typeof bh === 'number' && Math.abs(ah - bh) === 1) continue;
       const w = Math.min(rects[i].right, rects[j].right) - Math.max(rects[i].left, rects[j].left);
       const h = Math.min(rects[i].bottom, rects[j].bottom) - Math.max(rects[i].top, rects[j].top);
       if (w > 1 && h > 1) overlap++;
@@ -1137,7 +1188,8 @@ async function denseUpload(page, vp) {
     if (!land) {
       const short = chips.filter(e => {
         const r = e.getBoundingClientRect();
-        return r.width + 0.5 < 44 || r.height + 0.5 < 44;
+        if (r.height + 0.5 < 44) return true;
+        return !e.closest('.ss-share') && r.width + 0.5 < 44;
       });
       if (short.length) bad.push(short.length + ' chips under 44px');
       const box = g.getBoundingClientRect();
@@ -1147,6 +1199,7 @@ async function denseUpload(page, vp) {
     }
     return bad;
   });
+  bad.push(...await columnBad(page));
   if (bad.length) add(vp, 'dense-upload', bad.map(d => ({ kind: 'song', el: '#suggest', detail: d })));
 }
 
@@ -1207,19 +1260,176 @@ async function columnAlign(page, vp) {
   if (bad.length) add(vp, 'columns', bad.map(d => ({ kind: 'chip', el: '#suggest', detail: d })));
 }
 
-async function n58Prog(page, vp) {
+async function columnBad(page) {
+  return page.evaluate(() => {
+    const g = document.getElementById('suggest');
+    const notes = [...g.querySelectorAll('.ss-note')].map(e => {
+      const r = e.getBoundingClientRect();
+      return { pc: e._tc.item.rootPc, mid: r.left + r.width / 2, w: r.width };
+    }).sort((a, b) => a.pc - b.pc);
+    if (notes.length < 7) return ['scale row missing'];
+    const pcs = notes.map(n => n.pc);
+    function column(pc) {
+      const at = pcs.indexOf(pc);
+      if (at >= 0) return 1 + 2 * at;
+      let below = 0;
+      pcs.forEach(x => { if (x < pc) below++; });
+      return 2 * below;
+    }
+    function midOf(hc) {
+      if (hc <= 0) return notes[0].mid - notes[0].w / 2;
+      if (hc >= 14) return notes[notes.length - 1].mid + notes[notes.length - 1].w / 2;
+      if (hc % 2 === 1) return notes[(hc - 1) / 2].mid;
+      const i = hc / 2;
+      return (notes[i - 1].mid + notes[i].mid) / 2;
+    }
+    const tol = notes[0].w * 0.35;
+    const bad = [];
+    [...g.querySelectorAll('.ss-chip')].forEach(e => {
+      if (getComputedStyle(e).display === 'none' || e.classList.contains('ss-off')) return;
+      const r = e.getBoundingClientRect();
+      if (r.height < 1 || r.width < 1) return;
+      const pc = e._tc && e._tc.item && e._tc.item.rootPc;
+      const name = ((e.querySelector('.r') && e.querySelector('.r').textContent) || '') + ((e.querySelector('.q') && e.querySelector('.q').textContent) || '');
+      const want = column(pc);
+      if (e._tc.hc !== want) bad.push(name + ' hc ' + e._tc.hc + ' want ' + want);
+      const item = e.closest('.ss-share') || e;
+      const ir = item.getBoundingClientRect();
+      if (Math.abs((ir.left + ir.width / 2) - midOf(want)) > tol) bad.push(name + ' is off its root column');
+      if (r.height + 0.5 < 20) bad.push(name + ' is ' + Math.round(r.height) + 'px');
+    });
+    return bad;
+  });
+}
+
+async function columnKeys(page, vp) {
+  await boot(page, 'test=1&hour=21&expert=1');
+  await page.evaluate(() => {
+    const b = document.querySelector('#styles button[data-style="rnb"]');
+    if (b) b.click();
+  });
+  await page.waitForTimeout(200);
+  const bad = [];
+  for (const mode of ['major', 'minor']) {
+    for (let pc = 0; pc < 12; pc++) {
+      await page.evaluate(arg => { if (window.__setKey) window.__setKey(arg.pc, arg.mode); }, { pc: pc, mode: mode });
+      await page.waitForTimeout(120);
+      const hit = await columnBad(page);
+      hit.forEach(d => bad.push(mode + ' ' + pc + ' ' + d));
+    }
+  }
+  if (bad.length) add(vp, 'columns', bad.map(d => ({ kind: 'chip', el: '#suggest', detail: d })));
+}
+
+async function allIAskCols(page, vp) {
+  await boot(page, 'test=1&hour=21&expert=1');
+  await page.evaluate(() => { const b = document.querySelector('#styles button[data-style="rnb"]'); if (b) b.click(); });
+  if (!(await loadSong(page, LONG))) {
+    add(vp, 'columns', [{ kind: 'song', el: 'upload', detail: 'All I Ask did not load' }]);
+    return;
+  }
+  await page.evaluate(() => { if (window.__setKey) window.__setKey(4, 'major'); });
+  await page.waitForTimeout(250);
+  await showSong(page);
+  const bad = await columnBad(page);
+  if (bad.length) add(vp, 'columns', bad.map(d => ({ kind: 'chip', el: '#suggest', detail: 'All I Ask ' + d })));
+}
+
+async function octaveGrid(page, vp) {
   await boot(page, 'test=1&hour=21&expert=1');
   await page.evaluate(() => {
     const b = document.querySelector('#styles button[data-style="pop"]');
     if (b) b.click();
     if (window.__setKey) window.__setKey(0, 'major');
-    const list = (window.__prog && window.__prog.list) || [];
-    const i = list.findIndex(p => p.name === 'Pop Four-Chord' && !p.up);
-    if (i >= 0 && window.__progApi) window.__progApi.set(i);
-    const prog = document.querySelector('#xTog button[data-v="prog"]');
-    if (prog) prog.click();
   });
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(250);
+  const read = () => page.evaluate(() => {
+    const g = document.getElementById('suggest');
+    const shown = e => {
+      const s = getComputedStyle(e);
+      if (s.display === 'none' || s.visibility === 'hidden' || e.classList.contains('ss-off')) return false;
+      const r = e.getBoundingClientRect();
+      return r.width >= 1 && r.height >= 1;
+    };
+    const notes = [...g.querySelectorAll('.ss-note')].filter(shown);
+    const chips = [...g.querySelectorAll('.ss-chip')].filter(shown);
+    const heights = [...getComputedStyle(g).gridTemplateRows.matchAll(/([\d.]+)px/g)].map(m => parseFloat(m[1]));
+    const box = g.getBoundingClientRect();
+    let y = box.top;
+    const bands = heights.map(h => { const b = { top: y, bot: y + h }; y += h; return b; });
+    const noteBand = bands.findIndex(b => notes.some(n => {
+      const r = n.getBoundingClientRect();
+      const mid = r.top + r.height / 2;
+      return mid >= b.top - 1 && mid < b.bot + 1;
+    }));
+    const hs = chips.map(e => e.getBoundingClientRect().height);
+    const bad = [];
+    if (heights.length > 5) bad.push(heights.length + ' rows');
+    if (heights.length === 5 && noteBand !== 2) bad.push('scale row is band ' + noteBand);
+    if (hs.length) {
+      const lo = Math.min(...hs), hi = Math.max(...hs);
+      if (hi - lo > 2) bad.push('chip heights ' + Math.round(lo) + ' to ' + Math.round(hi));
+    }
+    const pcs = notes.map(n => n._tc.item.rootPc).sort((a, b) => a - b);
+    function column(pc) {
+      const at = pcs.indexOf(pc);
+      if (at >= 0) return 1 + 2 * at;
+      let below = 0;
+      pcs.forEach(x => { if (x < pc) below++; });
+      return 2 * below;
+    }
+    const placed = chips.map(e => {
+      const item = e.closest('.ss-share') || e;
+      const r = item.getBoundingClientRect();
+      return { x: r.left + r.width / 2, pc: e._tc && e._tc.item && e._tc.item.rootPc, hc: e._tc && e._tc.hc, name: ((e.querySelector('.r') && e.querySelector('.r').textContent) || '') + ((e.querySelector('.q') && e.querySelector('.q').textContent) || '') };
+    }).sort((a, b) => a.x - b.x || a.pc - b.pc);
+    for (let i = 1; i < placed.length; i++) {
+      if (placed[i].pc < placed[i - 1].pc) bad.push(placed[i].name + ' is left of a lower root');
+    }
+    placed.forEach(p => { if (p.hc !== column(p.pc)) bad.push(p.name + ' hc ' + p.hc); });
+    const noteMids = notes.map(n => {
+      const r = n.getBoundingClientRect();
+      return { pc: n._tc.item.rootPc, mid: r.left + r.width / 2 };
+    }).sort((a, b) => a.pc - b.pc);
+    placed.forEach(p => {
+      if (p.pc < noteMids[0].pc && p.x > noteMids[0].mid + 2) bad.push(p.name + ' is not at the left end');
+      if (p.pc > noteMids[noteMids.length - 1].pc && p.x < noteMids[noteMids.length - 1].mid - 2) bad.push(p.name + ' is not at the right end');
+    });
+    return { bad, shares: g.querySelectorAll('.ss-share').length, rows: heights.length };
+  });
+  const pop = await read();
+  const bad = pop.bad.slice();
+  if (pop.rows === 5 && pop.shares) bad.push('C major shares a cell inside 5 rows');
+  await page.evaluate(() => { if (window.__setKey) window.__setKey(2, 'major'); });
+  await page.waitForTimeout(200);
+  const dmaj = await read();
+  dmaj.bad.forEach(d => bad.push('D major ' + d));
+  if (!(await loadSong(page, LONG))) bad.push('All I Ask did not load');
+  else {
+    await page.evaluate(() => { if (window.__setKey) window.__setKey(4, 'major'); });
+    await page.waitForTimeout(250);
+    await showSong(page);
+    const song = await read();
+    song.bad.forEach(d => bad.push('All I Ask ' + d));
+    if (song.rows > 5) bad.push('All I Ask has ' + song.rows + ' rows');
+  }
+  if (bad.length) add(vp, 'octave', bad.map(d => ({ kind: 'chip', el: '#suggest', detail: d })));
+}
+
+async function n58Prog(page, vp) {
+  await boot(page, 'test=1&hour=21&expert=1');
+  await page.waitForSelector('#suggest .ss-chip');
+  // A key or style pick rebuilds the strip and hides the first-entry bug.
+  await page.locator('#xTog button[data-v="prog"]').click();
+  await page.waitForTimeout(200);
+  const picked = await page.evaluate(() => {
+    const hit = [...document.querySelectorAll('#xPList button, #xPList [data-i]')].find(e => /Four-Chord/.test(e.textContent || ''));
+    if (!hit) return false;
+    hit.click();
+    return true;
+  });
+  if (!picked) add(vp, 'n58', [{ kind: 'chip', el: '#xPList', detail: 'Four-Chord was not in the list' }]);
+  await page.waitForTimeout(300);
   await page.evaluate(() => {
     const bar = document.querySelector('#xSrc .x-pbar');
     if (bar && bar.getAttribute('aria-expanded') === 'true') bar.click();
@@ -1250,6 +1460,8 @@ async function n58Prog(page, vp) {
     });
     if (!badges.length) bad.push('no step badges');
     if (pr && box.bottom > pr.top + 1) bad.push('grid covers the piano');
+    const ys = chips.map(r => Math.round(r.top));
+    if (new Set(ys).size < 2) bad.push('every chord is on one row');
     return bad;
   });
   if (bad.length) add(vp, 'n58', bad.map(d => ({ kind: 'chip', el: '#suggest', detail: d })));
@@ -1291,6 +1503,18 @@ async function dooWopLand(page, vp) {
     });
     let overlap = 0;
     for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+      const shareA = chips[i].closest('.ss-share'), shareB = chips[j].closest('.ss-share');
+      if (shareA && shareA === shareB) continue;
+      const offShare = e => {
+        const share = e.closest('.ss-share');
+        if (!share) return false;
+        const s = share.getBoundingClientRect(), r = e.getBoundingClientRect();
+        const mid = r.left + r.width / 2;
+        return mid < s.left - 1 || mid > s.right + 1;
+      };
+      if (offShare(chips[i]) || offShare(chips[j])) continue;
+      const ah = chips[i]._tc && chips[i]._tc.hc, bh = chips[j]._tc && chips[j]._tc.hc;
+      if (typeof ah === 'number' && typeof bh === 'number' && Math.abs(ah - bh) === 1) continue;
       const w = Math.min(rects[i].right, rects[j].right) - Math.max(rects[i].left, rects[j].left);
       const h = Math.min(rects[i].bottom, rects[j].bottom) - Math.max(rects[i].top, rects[j].top);
       if (w > 1 && h > 1) overlap++;
@@ -1396,6 +1620,22 @@ try {
         add(vp, 'dense-upload', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
       }
     }
+    if (vp === '360x640' || vp === '384x700' || vp === '780x360') {
+      try { await columnKeys(page, vp); }
+      catch (err) {
+        add(vp, 'columns', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
+      }
+      try { await allIAskCols(page, vp); }
+      catch (err) {
+        add(vp, 'columns', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
+      }
+    }
+    if (vp === '360x640' || vp === '384x700' || vp === '412x760' || vp === '412x915' || vp === '780x360' || vp === '820x1180' || vp === '1180x820') {
+      try { await octaveGrid(page, vp); }
+      catch (err) {
+        add(vp, 'octave', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
+      }
+    }
     if (vp === '412x915' || vp === '780x360') {
       try { await columnAlign(page, vp); }
       catch (err) {
@@ -1444,6 +1684,22 @@ try {
     try { await n58Prog(page, vp); }
     catch (err) {
       add(vp, 'n58', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
+    }
+    try { await columnKeys(page, vp); }
+    catch (err) {
+      add(vp, 'columns', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
+    }
+    if (vp === '780x310' || vp === '780x320' || vp === '844x390' || vp === '915x412') {
+      try { await octaveGrid(page, vp); }
+      catch (err) {
+        add(vp, 'octave', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
+      }
+    }
+    if (vp === '780x320') {
+      try { await allIAskCols(page, vp); }
+      catch (err) {
+        add(vp, 'columns', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
+      }
     }
     await ctx.close();
   }

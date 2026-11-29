@@ -389,6 +389,18 @@ html.expert.lay-phone-land:where(:not(.kv)):is(:has(#xSrc.x-mode-song), :has(#xS
 html.expert.lay-phone-land:where(:not(.kv)):is(:has(#xSrc.x-mode-song), :has(#xSrc.x-mode-prog)) #suggest.ss.song-rows-2 {
   grid-template-rows: [n-start g-start] minmax(44px, 1fr) [n-end h-start] minmax(44px, 1fr) [h-end g-end] !important;
 }
+/* Last resort when one root has more chords than the open rows: they stay in
+   that column and scroll sideways. Each one keeps the column's full width and
+   the row's height, so a shared cell does not make a skinny button. */
+html:where(:not(.kv)) #suggest.ss .ss-share {
+  display: flex; flex-direction: row; align-items: stretch; justify-content: flex-start;
+  min-width: 0; max-width: 100%; min-height: 0; height: 100%;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+}
+html:where(:not(.kv)) #suggest.ss .ss-share::-webkit-scrollbar { height: 0; display: none; }
+html:where(:not(.kv)) #suggest.ss .ss-share > .ss-chip {
+  flex: 0 0 100%; width: 100%; min-width: 0; max-width: none; height: auto; min-height: 0; margin: 0;
+}
 html.expert:where(:not(.kv)):has(#xSrc.x-mode-song) #suggest .ss-chip:not(.ss-off) { margin-left: 0; margin-right: 0; min-height: 44px; }
 html.expert.lay-phone-land:where(:not(.kv)):has(#xSrc.x-mode-song) #suggest .ss-chip:not(.ss-off) { min-height: 0; }
 /* Day: the same hues, dark enough to read on the cream grid. */

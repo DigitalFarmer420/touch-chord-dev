@@ -1,6 +1,6 @@
 // The tour (Help > Tour): one short tour per mode, in the v110 spotlight look.
-import { progStop, prog } from "../songs/playback.js?v=2026.11.29.5-26492bc";
-import { paHintHide } from "./hints.js?v=2026.11.29.5-26492bc";
+import { progStop, prog } from "../songs/playback.js?v=2026.11.29.7-c83e0d1";
+import { paHintHide } from "./hints.js?v=2026.11.29.7-c83e0d1";
 
 // v112 first-launch tour, saved as done on Skip / Done (its own storage key: Factory reset keeps it); the "?" menu
 // (Simple / Expert) or Settings > How to & tour (Kids) replays it.

@@ -1,11 +1,11 @@
 // Progression picker (#prog): placement, name fitting, Play / Next wiring.
-import { unlock } from "../audio/unlock.js?v=2026.11.29.5-26492bc";
-import { paintLoop } from "../loop.js?v=2026.11.29.5-26492bc";
-import { progNext } from "../songs/magic.js?v=2026.11.29.5-26492bc";
-import { progPlay, prog, progSet, playButtonLabel, transportLabel } from "../songs/playback.js?v=2026.11.29.5-26492bc";
-import { progFeel, progSteps, progNumerals } from "../songs/presets.js?v=2026.11.29.5-26492bc";
-import { state } from "../state.js?v=2026.11.29.5-26492bc";
-import { noteSimpleSongWalk, simpleProgStepIndex } from "./simplesrc.js?v=2026.11.29.5-26492bc";
+import { unlock } from "../audio/unlock.js?v=2026.11.29.7-c83e0d1";
+import { paintLoop } from "../loop.js?v=2026.11.29.7-c83e0d1";
+import { progNext } from "../songs/magic.js?v=2026.11.29.7-c83e0d1";
+import { progPlay, prog, progSet, playButtonLabel, transportLabel } from "../songs/playback.js?v=2026.11.29.7-c83e0d1";
+import { progFeel, progSteps, progNumerals } from "../songs/presets.js?v=2026.11.29.7-c83e0d1";
+import { state } from "../state.js?v=2026.11.29.7-c83e0d1";
+import { noteSimpleSongWalk, simpleProgStepIndex } from "./simplesrc.js?v=2026.11.29.7-c83e0d1";
 
 // The picker: Simple = friendly name in the left column under Major / Minor; full mode =
 // the numerals in a cycler by the style row (phone landscape: top of the Now column; other
