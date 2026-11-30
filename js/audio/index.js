@@ -1,13 +1,13 @@
 // Builds the one ChordAudio api (window.ChordAudio) and its Band.
 // Load every audio part first so all ChordAudio/Band prototype methods exist before the api is built.
-import "./engine.js?v=2026.11.29.13-b002481";
-import "./synths.js?v=2026.11.29.13-b002481";
-import "./effects.js?v=2026.11.29.13-b002481";
-import "./bass.js?v=2026.11.29.13-b002481";
-import "./band.js?v=2026.11.29.13-b002481";
-import { Band } from "./band.js?v=2026.11.29.13-b002481";
-import { ChordAudio } from "./engine.js?v=2026.11.29.13-b002481";
-import { installGuitarPluck } from "./guitar-pluck.js?v=2026.11.29.13-b002481";
+import "./engine.js?v=2026.11.30.1-33eb730";
+import "./synths.js?v=2026.11.30.1-33eb730";
+import "./effects.js?v=2026.11.30.1-33eb730";
+import "./bass.js?v=2026.11.30.1-33eb730";
+import "./band.js?v=2026.11.30.1-33eb730";
+import { Band } from "./band.js?v=2026.11.30.1-33eb730";
+import { ChordAudio } from "./engine.js?v=2026.11.30.1-33eb730";
+import { installGuitarPluck } from "./guitar-pluck.js?v=2026.11.30.1-33eb730";
 installGuitarPluck(ChordAudio);
 
 var api = new ChordAudio();
