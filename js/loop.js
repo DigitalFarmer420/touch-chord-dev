@@ -1,11 +1,11 @@
 // Phrase loop: record / play / clear, the scheduler and BPM.
-import { api as ChordAudio } from "./audio/index.js?v=2026.11.30.1-33eb730";
-import { unlock } from "./audio/unlock.js?v=2026.11.30.1-33eb730";
-import { progStop, progPlay, prog } from "./songs/playback.js?v=2026.11.30.1-33eb730";
-import { state, loop, fingers, phaseEl } from "./state.js?v=2026.11.30.1-33eb730";
-import { updateSymbol } from "./ui/nowbox.js?v=2026.11.30.1-33eb730";
-import { specFromFinger } from "./ui/pads.js?v=2026.11.30.1-33eb730";
-import { sustainPool, poolCount } from "./ui/sustain.js?v=2026.11.30.1-33eb730";
+import { api as ChordAudio } from "./audio/index.js?v=2026.12.01.2-38cb83e";
+import { unlock } from "./audio/unlock.js?v=2026.12.01.2-38cb83e";
+import { progStop, progPlay, prog } from "./songs/playback.js?v=2026.12.01.2-38cb83e";
+import { state, loop, fingers, phaseEl } from "./state.js?v=2026.12.01.2-38cb83e";
+import { updateSymbol } from "./ui/nowbox.js?v=2026.12.01.2-38cb83e";
+import { specFromFinger } from "./ui/pads.js?v=2026.12.01.2-38cb83e";
+import { sustainPool, poolCount } from "./ui/sustain.js?v=2026.12.01.2-38cb83e";
 
 function stepAt(time) {
   var s = 60 / loop.bpm / 4;

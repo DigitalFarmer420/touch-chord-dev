@@ -1,14 +1,14 @@
 // Kids style: the one-chip Kids strip, Kids key control (kidKey / wireKidKey).
-import { unlock } from "./audio/unlock.js?v=2026.11.30.1-33eb730";
-import { activeKey, defaultKeyName, keyRootName } from "./keys.js?v=2026.11.30.1-33eb730";
-import { magicHome } from "./songs/magic.js?v=2026.11.30.1-33eb730";
-import { magic, prog } from "./songs/playback.js?v=2026.11.30.1-33eb730";
-import { state, scheduleSave } from "./state.js?v=2026.11.30.1-33eb730";
-import { wrap12 } from "./theory/quality.js?v=2026.11.30.1-33eb730";
-import { accSym } from "./theory/spelling.js?v=2026.11.30.1-33eb730";
-import { setLockKey } from "./ui/keychip.js?v=2026.11.30.1-33eb730";
-import { updateSymbol } from "./ui/nowbox.js?v=2026.11.30.1-33eb730";
-import { STRIP_ICONS, prettyAcc, wireStripTap } from "./ui/strip.js?v=2026.11.30.1-33eb730";
+import { unlock } from "./audio/unlock.js?v=2026.12.01.2-38cb83e";
+import { activeKey, defaultKeyName, keyRootName } from "./keys.js?v=2026.12.01.2-38cb83e";
+import { magicHome } from "./songs/magic.js?v=2026.12.01.2-38cb83e";
+import { magic, prog } from "./songs/playback.js?v=2026.12.01.2-38cb83e";
+import { state, scheduleSave } from "./state.js?v=2026.12.01.2-38cb83e";
+import { wrap12 } from "./theory/quality.js?v=2026.12.01.2-38cb83e";
+import { accSym } from "./theory/spelling.js?v=2026.12.01.2-38cb83e";
+import { setLockKey } from "./ui/keychip.js?v=2026.12.01.2-38cb83e";
+import { updateSymbol } from "./ui/nowbox.js?v=2026.12.01.2-38cb83e";
+import { STRIP_ICONS, prettyAcc, wireStripTap } from "./ui/strip.js?v=2026.12.01.2-38cb83e";
 // v70: Kids strip = ONE big basic triad chip: the chord now current in the walk / loop
 // (or the home triad before anything plays). The full board is still built underneath
 // (hidden) so the progression, badges logic and magic Next pool are exactly as before.
