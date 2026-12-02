@@ -1,6 +1,6 @@
 // Tap flashes (Kids gold tap, full-mode tap pulse).
-import { PROG_TEST } from "../songs/playback.js?v=2026.12.01.2-38cb83e";
-import { state } from "../state.js?v=2026.12.01.2-38cb83e";
+import { PROG_TEST } from "../songs/playback.js?v=2026.12.01.3-44e1080";
+import { state } from "../state.js?v=2026.12.01.3-44e1080";
 export function kidsTapPulse(el) {
   if (!el) return;
   el.classList.remove("kgtap");
