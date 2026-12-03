@@ -1,19 +1,19 @@
 // Expert Guitar tab. Draws the resolver's grips in the keyboard area and strums
 // them through ChordAudio. Kids, Simple, and the Piano tab do not use this panel.
-import { api as ChordAudio } from "../audio/index.js?v=2026.12.03.3-1c4ed3a";
-import { unlock } from "../audio/unlock.js?v=2026.12.03.3-1c4ed3a";
-import { activeKey } from "../keys.js?v=2026.12.03.3-1c4ed3a";
-import { prog, magic } from "../songs/playback.js?v=2026.12.03.3-1c4ed3a";
-import { guitar as guitarProfile } from "../instruments/profiles.js?v=2026.12.03.3-1c4ed3a";
-import { resolveVoicings } from "../instruments/resolve.js?v=2026.12.03.3-1c4ed3a";
-import { state } from "../state.js?v=2026.12.03.3-1c4ed3a";
-import { Theory } from "../theory/index.js?v=2026.12.03.3-1c4ed3a";
-import { accSym } from "../theory/spelling.js?v=2026.12.03.3-1c4ed3a";
-import { computeSpec } from "./touch.js?v=2026.12.03.3-1c4ed3a";
+import { api as ChordAudio } from "../audio/index.js?v=2026.12.03.4-431206f";
+import { unlock } from "../audio/unlock.js?v=2026.12.03.4-431206f";
+import { activeKey } from "../keys.js?v=2026.12.03.4-431206f";
+import { prog, magic } from "../songs/playback.js?v=2026.12.03.4-431206f";
+import { guitar as guitarProfile } from "../instruments/profiles.js?v=2026.12.03.4-431206f";
+import { resolveVoicings } from "../instruments/resolve.js?v=2026.12.03.4-431206f";
+import { state } from "../state.js?v=2026.12.03.4-431206f";
+import { Theory } from "../theory/index.js?v=2026.12.03.4-431206f";
+import { accSym } from "../theory/spelling.js?v=2026.12.03.4-431206f";
+import { computeSpec } from "./touch.js?v=2026.12.03.4-431206f";
 import {
   GTR_TAB_KEY, readGtrTab, gtrTabReduce, cardSlots, layoutOf,
   chordSig, chordDisplayName, voicingLabel, voicingFret, stringMidis, GTR_STYLE_DB, nextVoicingSize, cycleIndex, fretSlide, diagramModel, diagramFrame, fretRows, barreFinger, barreBox
-} from "./gtrmath.js?v=2026.12.03.3-1c4ed3a";
+} from "./gtrmath.js?v=2026.12.03.4-431206f";
 
 var TAB_LABEL = { now: "NOW", next: "NEXT", third: "3RD", fourth: "4TH" };
 var pick = {};

@@ -1,17 +1,17 @@
 // Upload: AI prompt text, schema, answer parsing and validation, load flow.
-import { keyDegrees, SPELL_LI } from "../keys.js?v=2026.12.03.3-1c4ed3a";
-import { upSave, LIB_MAX, libKey, libFind, libId, libWrite, paintLib } from "./library.js?v=2026.12.03.3-1c4ed3a";
-import { rootColumn } from "./jam.js?v=2026.12.03.3-1c4ed3a";
-import { progStop, progSet } from "./playback.js?v=2026.12.03.3-1c4ed3a";
-import { upSelected, upKeyApply, upSelect, upStoreCopy, upLoadOne } from "./song.js?v=2026.12.03.3-1c4ed3a";
-import { state, shared } from "../state.js?v=2026.12.03.3-1c4ed3a";
-import { Theory } from "../theory/index.js?v=2026.12.03.3-1c4ed3a";
-import { wrap12 } from "../theory/quality.js?v=2026.12.03.3-1c4ed3a";
-import { repairJson, tidyChord, is13, from13 } from "./normalize.js?v=2026.12.03.3-1c4ed3a";
-import { normalizeAiPaste, normalizeAiVersion } from "./aipaste.js?v=2026.12.03.3-1c4ed3a";
-import { upFullSecs } from "./fullchart.js?v=2026.12.03.3-1c4ed3a";
-import { computeSpec } from "../ui/pads.js?v=2026.12.03.3-1c4ed3a";
-import { paintSuggestions } from "../ui/strip.js?v=2026.12.03.3-1c4ed3a";
+import { keyDegrees, SPELL_LI } from "../keys.js?v=2026.12.03.4-431206f";
+import { upSave, LIB_MAX, libKey, libFind, libId, libWrite, paintLib } from "./library.js?v=2026.12.03.4-431206f";
+import { rootColumn } from "./jam.js?v=2026.12.03.4-431206f";
+import { progStop, progSet } from "./playback.js?v=2026.12.03.4-431206f";
+import { upSelected, upKeyApply, upSelect, upStoreCopy, upLoadOne } from "./song.js?v=2026.12.03.4-431206f";
+import { state, shared } from "../state.js?v=2026.12.03.4-431206f";
+import { Theory } from "../theory/index.js?v=2026.12.03.4-431206f";
+import { wrap12 } from "../theory/quality.js?v=2026.12.03.4-431206f";
+import { repairJson, tidyChord, is13, from13 } from "./normalize.js?v=2026.12.03.4-431206f";
+import { normalizeAiPaste, normalizeAiVersion } from "./aipaste.js?v=2026.12.03.4-431206f";
+import { upFullSecs } from "./fullchart.js?v=2026.12.03.4-431206f";
+import { computeSpec } from "../ui/pads.js?v=2026.12.03.4-431206f";
+import { paintSuggestions } from "../ui/strip.js?v=2026.12.03.4-431206f";
 
 // ===== Song Upload (full mode only) =====
 // Contract: contract/song-contract.schema.json (embedded below as #songSchemaJson, copied to the

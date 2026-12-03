@@ -1,8 +1,8 @@
 // The current key: lock key, key spellings, key picker data (keyRootName, modeKey, setKeySpell...).
-import { state, scheduleSave, shared } from "./state.js?v=2026.12.03.3-1c4ed3a";
-import { Theory } from "./theory/index.js?v=2026.12.03.3-1c4ed3a";
-import { wrap12 } from "./theory/quality.js?v=2026.12.03.3-1c4ed3a";
-import { accSym } from "./theory/spelling.js?v=2026.12.03.3-1c4ed3a";
+import { state, scheduleSave, shared } from "./state.js?v=2026.12.03.4-431206f";
+import { Theory } from "./theory/index.js?v=2026.12.03.4-431206f";
+import { wrap12 } from "./theory/quality.js?v=2026.12.03.4-431206f";
+import { accSym } from "./theory/spelling.js?v=2026.12.03.4-431206f";
 function keyFromChord(spec) {
   return { pc: spec.rootPc, mode: (spec.type === "minor" || spec.type === "dim") ? "minor" : "major" };
 }

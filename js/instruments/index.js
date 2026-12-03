@@ -1,6 +1,6 @@
 // Fretted-instrument chord shapes. Pure data and logic: profiles, the shape
 // library, and the resolver. Nothing here touches the DOM or the screen.
 
-export { guitar, ukulele, instruments, getInstrument } from "./profiles.js?v=2026.12.03.3-1c4ed3a";
-export { shapesFor } from "./shapes.js?v=2026.12.03.3-1c4ed3a";
-export { resolveVoicings, handSpan, fingerCount } from "./resolve.js?v=2026.12.03.3-1c4ed3a";
+export { guitar, ukulele, instruments, getInstrument } from "./profiles.js?v=2026.12.03.4-431206f";
+export { shapesFor } from "./shapes.js?v=2026.12.03.4-431206f";
+export { resolveVoicings, handSpan, fingerCount } from "./resolve.js?v=2026.12.03.4-431206f";
