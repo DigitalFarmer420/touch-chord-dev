@@ -1,28 +1,29 @@
 // window.__* helpers for the Playwright suites. Loaded only with ?test=1 (dynamic import from main.js).
-import { secLyrics } from "./songs/fullchart.js?v=2026.12.02.4-d783150";
-import { api as ChordAudio } from "./audio/index.js?v=2026.12.02.4-d783150";
-import { attachNoteLog } from "./audio/engine.js?v=2026.12.02.4-d783150";
-import { KIDS_LYRICS } from "./songs/kids-songs.js?v=2026.12.02.4-d783150";
-import { upSave, libSaveErr, libOpen, libSetVer, libDelete } from "./songs/library.js?v=2026.12.02.4-d783150";
-import { progNext, magicReset, magicHome, magicPool } from "./songs/magic.js?v=2026.12.02.4-d783150";
-import { paLog } from "./songs/playalong.js?v=2026.12.02.4-d783150";
-import { magic, progStop, progPlay, prog, PROG_TEST, progSet, applySongKey, getTransportState } from "./songs/playback.js?v=2026.12.02.4-d783150";
-import { PROG_BAR, PROGRESSIONS, progSteps, progNumerals } from "./songs/presets.js?v=2026.12.02.4-d783150";
-import { songTempo, upSelected, upNextStep, progRingSec, progLoopBar, upKeyApply, upSetLock, upPickAlt } from "./songs/song.js?v=2026.12.02.4-d783150";
-import { UP_ARTIST_MAX, UP_SKIP_MAX, UP_LIST_MAX, upListSchemaText, upListSchema13Text, upParseChord, upParseAnswer, upCheck, upSym, upFlagList, upLoadAll, upRemove } from "./songs/upload.js?v=2026.12.02.4-d783150";
-import { state, shared } from "./state.js?v=2026.12.02.4-d783150";
-import { wrap12 } from "./theory/quality.js?v=2026.12.02.4-d783150";
-import { paHintLog } from "./ui/hints.js?v=2026.12.02.4-d783150";
-import { kbChord } from "./ui/keyboard.js?v=2026.12.02.4-d783150";
-import { upLyrMap, lyrState, klState } from "./ui/lyrics.js?v=2026.12.02.4-d783150";
-import { laTarget, paintLookahead, nxNow, nxKeyEl, nxSigLast, nxBursts, paintNxMark, nextHintSpec } from "./ui/next.js?v=2026.12.02.4-d783150";
-import { hapLog, hapTest } from "./ui/pads.js?v=2026.12.02.4-d783150";
-import { setKidKey } from "./kids.js?v=2026.12.02.4-d783150";
-import { updateSymbol } from "./ui/nowbox.js?v=2026.12.02.4-d783150";
-import { kidsTapLog, fxTapLog } from "./ui/pulse.js?v=2026.12.02.4-d783150";
-import { stripLabel } from "./ui/strip.js?v=2026.12.02.4-d783150";
-import { tourI, tourLog, tourDone, tourStart, tourSteps } from "./ui/tour.js?v=2026.12.02.4-d783150";
-import { paintUpload, upMode, upPromptFor, upShowErrors, upCopyText, upSetPrompt } from "./ui/upload-dialog.js?v=2026.12.02.4-d783150";
+import { secLyrics } from "./songs/fullchart.js?v=2026.12.03.3-1c4ed3a";
+import { api as ChordAudio } from "./audio/index.js?v=2026.12.03.3-1c4ed3a";
+import { attachNoteLog } from "./audio/engine.js?v=2026.12.03.3-1c4ed3a";
+import { KIDS_LYRICS } from "./songs/kids-songs.js?v=2026.12.03.3-1c4ed3a";
+import { upSave, libSaveErr, libOpen, libSetVer, libDelete } from "./songs/library.js?v=2026.12.03.3-1c4ed3a";
+import { progNext, magicReset, magicHome, magicPool } from "./songs/magic.js?v=2026.12.03.3-1c4ed3a";
+import { paLog } from "./songs/playalong.js?v=2026.12.03.3-1c4ed3a";
+import { magic, progStop, progPlay, prog, PROG_TEST, progSet, applySongKey, getTransportState } from "./songs/playback.js?v=2026.12.03.3-1c4ed3a";
+import { PROG_BAR, PROGRESSIONS, progSteps, progNumerals } from "./songs/presets.js?v=2026.12.03.3-1c4ed3a";
+import { songTempo, upSelected, upNextStep, progRingSec, progLoopBar, upKeyApply, upSetLock, upPickAlt } from "./songs/song.js?v=2026.12.03.3-1c4ed3a";
+import { UP_ARTIST_MAX, UP_SKIP_MAX, UP_LIST_MAX, upListSchemaText, upListSchema13Text, upParseChord, upParseAnswer, upCheck, upSym, upFlagList, upLoadAll, upRemove } from "./songs/upload.js?v=2026.12.03.3-1c4ed3a";
+import { state, shared } from "./state.js?v=2026.12.03.3-1c4ed3a";
+import { wrap12 } from "./theory/quality.js?v=2026.12.03.3-1c4ed3a";
+import { paHintLog } from "./ui/hints.js?v=2026.12.03.3-1c4ed3a";
+import { kbChord } from "./ui/keyboard.js?v=2026.12.03.3-1c4ed3a";
+import { upLyrMap, lyrState, klState } from "./ui/lyrics.js?v=2026.12.03.3-1c4ed3a";
+import { laTarget, paintLookahead, nxNow, nxKeyEl, nxSigLast, nxBursts, paintNxMark, nextHintSpec } from "./ui/next.js?v=2026.12.03.3-1c4ed3a";
+import { hapLog, hapTest } from "./ui/pads.js?v=2026.12.03.3-1c4ed3a";
+import { setKidKey } from "./kids.js?v=2026.12.03.3-1c4ed3a";
+import { updateSymbol } from "./ui/nowbox.js?v=2026.12.03.3-1c4ed3a";
+import { kidsTapLog, fxTapLog } from "./ui/pulse.js?v=2026.12.03.3-1c4ed3a";
+import { stripLabel } from "./ui/strip.js?v=2026.12.03.3-1c4ed3a";
+import { tourI, tourLog, tourDone, tourStart, tourSteps } from "./ui/tour.js?v=2026.12.03.3-1c4ed3a";
+import { paintUpload, upMode, upPromptFor, upShowErrors, upCopyText, upSetPrompt } from "./ui/upload-dialog.js?v=2026.12.03.3-1c4ed3a";
+import { songPlanText } from "./ui/songgrid.js?v=2026.12.03.3-1c4ed3a";
 
 
 // Test hooks (loaded only with ?test=1)
@@ -100,4 +101,5 @@ export function install() {
     pickAlt: function (si, ci, sym) { upPickAlt(si, ci, sym); },
     accept: function (si, ci) { shared.U.reviewed[si + ":" + ci] = true; upSave(); }
   };
+  window.__gridPlan = function () { return songPlanText(); };
 }

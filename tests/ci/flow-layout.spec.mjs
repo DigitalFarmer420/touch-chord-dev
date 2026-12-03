@@ -7,6 +7,8 @@
 // Matrix: Kids, Simple, Expert; Song and Progressions; Piano and Guitar; with lyrics (Anh Đã Ổn Hơn, Eb)
 // and without; a long song (All I Ask) and a 6-row chord grid; menus and sheets open.
 // Viewports: 360x640, 384x700, 412x760, 412x915, 780x360, 820x1180, 1180x820, plus 390x844 and 360x780.
+// Simple also gets a row-height and overflow check at 780x310, 780x320, 844x390, 915x412,
+// 768x1024, 834x1194, 1024x768, 1194x834, 1280x800 and 1440x900. WebKit covers the iPad sizes.
 // WebKit (iPad Safari's layout engine, not iPadOS itself): 820x1180, 1180x820, 768x1024, 834x1194,
 // Simple and Expert, the 11-chord D-major song. Equal chip heights within 1px, and no page overflow.
 //
@@ -1040,6 +1042,67 @@ async function simplePass(page, vp) {
     await measure(page, vp, 'simple-mode-sheet');
     await closeSheets(page);
   }
+  await simpleRows(page, vp);
+}
+
+// Simple flow layout. The pill, the mode chip and ? share a height. Next and Play share a height.
+// Style pills share a height with each other. The page does not scroll, and a control outside the
+// chord grid does not leave the screen. Inner Song | Progressions segments stay inset in the pill.
+async function simpleRows(page, vp) {
+  const issues = await page.evaluate(() => {
+    const shown = e => {
+      if (!e || e.hidden || (e.closest && e.closest('[hidden]'))) return false;
+      const s = getComputedStyle(e);
+      if (s.display === 'none' || s.visibility === 'hidden') return false;
+      const r = e.getBoundingClientRect();
+      return r.width >= 1 && r.height >= 1;
+    };
+    const height = e => e.getBoundingClientRect().height;
+    const spread = (name, els) => {
+      const hs = els.filter(shown).map(height);
+      if (hs.length < 2) return null;
+      const min = Math.min.apply(null, hs), max = Math.max.apply(null, hs);
+      if (max - min > 1) return { kind: 'row', el: name, detail: name + ' ' + min.toFixed(1) + '–' + max.toFixed(1) };
+      return null;
+    };
+    const bad = [];
+    const top = spread('top row', ['#xTog', '#modeChip', '#howtoBtn'].map(s => document.querySelector(s)));
+    if (top) bad.push(top);
+    const go = spread('Next / Play', ['#prog .pg-step', '#prog .pg-song'].map(s => document.querySelector(s)));
+    if (go) bad.push(go);
+    const pills = spread('style pills', [...document.querySelectorAll('#styles button')]);
+    if (pills) bad.push(pills);
+    const de = document.documentElement;
+    if (de.scrollWidth > de.clientWidth + 1 || de.scrollHeight > de.clientHeight + 1) {
+      bad.push({ kind: 'viewport', el: 'html', detail: 'page scrolls ' + (de.scrollWidth - de.clientWidth) + '×' + (de.scrollHeight - de.clientHeight) });
+    }
+    return bad;
+  });
+  const layout = await page.evaluate(MEASURE);
+  for (const issue of layout) {
+    const grid = (issue.el && (issue.el.indexOf('#suggest') >= 0 || issue.el.indexOf('ss-chip') >= 0))
+      || (issue.detail && issue.detail.indexOf('#suggest') >= 0);
+    if (grid && issue.kind !== 'viewport') continue;
+    issues.push(issue);
+  }
+  add(vp, 'simple-rows', issues);
+  if (issues.length) await shot(page, vp + ' simple-rows');
+}
+
+async function simpleCover(page, vp) {
+  await boot(page, 'test=1&hour=12');
+  const mode = await page.evaluate(() => document.documentElement.classList.contains('simple') && !document.documentElement.classList.contains('expert') ? 'simple' : 'other');
+  if (mode !== 'simple') {
+    await page.evaluate(() => {
+      const chips = [...document.querySelectorAll('.mode-chip')].filter(e => e.getClientRects().length);
+      if (chips[0]) chips[0].click();
+    });
+    await page.waitForSelector('#modeSheet:not([hidden])', { timeout: 5000 });
+    await page.locator('#msMode button[data-mode="simple"]').click();
+    await page.waitForFunction(() => document.documentElement.classList.contains('simple') && !document.documentElement.classList.contains('expert'));
+    await page.waitForTimeout(150);
+  }
+  await simpleRows(page, vp);
 }
 
 async function kidsPass(page, vp) {
@@ -1388,9 +1451,11 @@ async function columnBad(page) {
       const pc = e._tc && e._tc.item && e._tc.item.rootPc;
       const name = ((e.querySelector('.r') && e.querySelector('.r').textContent) || '') + ((e.querySelector('.q') && e.querySelector('.q').textContent) || '');
       const want = column(pc);
-      if (e._tc.hc !== want) bad.push(name + ' hc ' + e._tc.hc + ' want ' + want);
+      const song = g.classList.contains('song-on');
+      // A loaded song may spill a chord into the next column. The root column check stays for progressions.
+      if (!song && e._tc.hc !== want) bad.push(name + ' hc ' + e._tc.hc + ' want ' + want);
       const item = e.closest('.ss-share') || e;
-      if (offColumn(want, item.getBoundingClientRect())) bad.push(name + ' is off its root column');
+      if ((!song || e._tc.hc === want) && offColumn(want, item.getBoundingClientRect())) bad.push(name + ' is off its root column');
       if (r.height + 0.5 < 20) bad.push(name + ' is ' + Math.round(r.height) + 'px');
     });
     return bad;
@@ -1481,7 +1546,8 @@ async function octaveGrid(page, vp) {
     for (let i = 1; i < placed.length; i++) {
       if (placed[i].pc < placed[i - 1].pc) bad.push(placed[i].name + ' is left of a lower root');
     }
-    placed.forEach(p => { if (p.hc !== column(p.pc)) bad.push(p.name + ' hc ' + p.hc); });
+    const songOn = g.classList.contains('song-on');
+    placed.forEach(p => { if (!songOn && p.hc !== column(p.pc)) bad.push(p.name + ' hc ' + p.hc); });
     const noteMids = notes.map(n => {
       const r = n.getBoundingClientRect();
       return { pc: n._tc.item.rootPc, mid: r.left + r.width / 2 };
@@ -1716,7 +1782,10 @@ async function gapOverlap(page, vp) {
         const r = share.getBoundingClientRect();
         return { x: r.left + r.width / 2, y: r.top + r.height / 2, before: share.scrollLeft, wide: share.scrollWidth - share.clientWidth };
       });
-      if (!box) bad.push('no shared cell overflows');
+      if (!box) {
+        const shares = await page.evaluate(() => document.querySelectorAll('#suggest .ss-share').length);
+        if (shares) bad.push('song shared a cell');
+      }
       else {
         const client = await page.context().newCDPSession(page);
         await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: box.x, y: box.y, id: 1 }] });
@@ -1926,8 +1995,9 @@ function songJson(title, tonic, mode, chords) {
 }
 const DMAJ_CHORDS = ['C', 'Dm7', 'E7', 'F', 'Gmaj7', 'Am7', 'Cm', 'Dm', 'Em7', 'Fm', 'Am'];
 const DMAJ_SONG = songJson('toidaidot', 'D', 'major', DMAJ_CHORDS);
-const FIT_SONG = songJson('Neighbours', 'C', 'major', ['F', 'G', 'Am']);
-const NORMAL_SONG = songJson('Four', 'C', 'major', ['C', 'F', 'G', 'Am']);
+// A plain triad of the key is the white key, so these chords add a tone and stay in the grid.
+const FIT_SONG = songJson('Neighbours', 'C', 'major', ['Fmaj7', 'G7', 'Am7']);
+const NORMAL_SONG = songJson('Four', 'C', 'major', ['Cmaj7', 'F', 'G7', 'Am7']);
 
 async function rootStack(page) {
   return page.evaluate(() => {
@@ -1946,12 +2016,15 @@ async function rootStack(page) {
       by[pc].tops.push(top);
     });
     const order = [...rows].sort((a, b) => a - b);
+    const midTop = notes.length ? Math.round(notes[0].getBoundingClientRect().top) : null;
+    const mid = midTop == null ? -1 : order.indexOf(midTop);
     let gap = '', split = '';
     Object.keys(by).forEach(pc => {
-      if (by[pc].hc.size > 1) split += pc + ' ';
+      // A root may spill into the next column. That is the layout, not a split bug.
       const idx = [...new Set(by[pc].tops.map(t => order.indexOf(t)))];
       const note = notes.find(n => n._tc && by[pc].hc.has(n._tc.hc));
       if (note) idx.push(order.indexOf(Math.round(note.getBoundingClientRect().top)));
+      else if (mid >= 0 && idx.some(i => i < mid) && idx.some(i => i > mid)) idx.push(mid);
       idx.sort((a, b) => a - b);
       for (let i = 1; i < idx.length; i++) if (idx[i] !== idx[i - 1] + 1) gap += pc + ' ';
     });
@@ -2016,7 +2089,12 @@ async function chipBox(page) {
       tops[minor(e._tc.item) ? 'minor' : 'happy'].push(e.getBoundingClientRect().top);
     });
     const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
-    return { min: Math.min(...hs), max: Math.max(...hs), mid: hs.reduce((a, b) => a + b, 0) / hs.length, happyTop: avg(tops.happy), minorTop: avg(tops.minor), gridH: g ? g.clientHeight : 0, rows: rows };
+    const gr = g ? g.getBoundingClientRect() : null;
+    const over = gr ? nodes.filter(e => {
+      const r = e.getBoundingClientRect();
+      return r.top < gr.top - 1 || r.bottom > gr.bottom + 1;
+    }).length : 0;
+    return { min: Math.min(...hs), max: Math.max(...hs), mid: hs.reduce((a, b) => a + b, 0) / hs.length, happyTop: avg(tops.happy), minorTop: avg(tops.minor), gridH: g ? g.clientHeight : 0, rows: rows, over: over };
   });
 }
 
@@ -2061,6 +2139,7 @@ async function simpleChordParity(browser, port) {
           const box = await chipBox(page);
           if (!box) bad.push(vp + ' ' + mode + ' ' + song.name + ' no chips');
           else if (box.max - box.min > 1.05) bad.push(vp + ' ' + mode + ' ' + song.name + ' height ' + box.min.toFixed(1) + '..' + box.max.toFixed(1));
+          if (box && box.over) bad.push(vp + ' ' + mode + ' ' + song.name + ' ' + box.over + ' chips outside the grid');
           if (song.name === 'D major' && box) flowH[vp + mode] = box.mid;
           if (song.name === 'D major' && (vp === '780x360' || vp === '360x640' || vp === '780x310' || vp === '780x320') && box) {
             const order = await pairOrder(page);
@@ -2073,7 +2152,6 @@ async function simpleChordParity(browser, port) {
             if (vp !== '780x360' && stack.shares) bad.push(vp + ' ' + mode + ' shared cell ' + stack.shares);
             if (stack.rows < 3 || stack.rows > 5) bad.push(vp + ' ' + mode + ' rows ' + stack.rows);
             if (stack.gap) bad.push(vp + ' ' + mode + ' gap ' + stack.gap);
-            if (stack.split) bad.push(vp + ' ' + mode + ' split root ' + stack.split);
             if (stack.missing) bad.push(vp + ' ' + mode + ' missing own cell');
           }
         }
@@ -2237,7 +2315,10 @@ async function n75(page, vp) {
         share.dispatchEvent(new Event('scroll'));
         return share.scrollLeft;
       });
-      if (held == null) bad.push('no overflowing shared cell');
+      if (held == null) {
+        const shares = await page.evaluate(() => document.querySelectorAll('#suggest .ss-share').length);
+        if (shares) bad.push('song shared a cell');
+      }
       else {
         await page.waitForTimeout(250);
         const after = await page.evaluate(() => {
@@ -2311,13 +2392,17 @@ async function n65to70(page, vp) {
       const panned = await page.evaluate(() => {
         const g = document.getElementById('suggest');
         const note = g.querySelector('.ss-note');
-        if (!note || g.scrollWidth <= g.clientWidth + 4) return { skip: true };
+        const room = g.scrollWidth - g.clientWidth;
+        if (!note || room < 8) return { skip: true };
         const before = g.scrollLeft;
+        // A leftward drag increases scrollLeft. If the grid is already at the
+        // end, drag the other way so the check still sees the pan.
+        const dir = (room - before) >= 8 ? -48 : 48;
         const r = note.getBoundingClientRect();
-        note.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 3, clientX: r.left + 8, clientY: r.top + 8, button: 0 }));
-        note.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 3, clientX: r.left - 40, clientY: r.top + 8, button: 0 }));
-        note.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 3, clientX: r.left - 40, clientY: r.top + 8, button: 0 }));
-        return { skip: false, delta: g.scrollLeft - before };
+        note.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 3, clientX: r.left + 30, clientY: r.top + 8, button: 0 }));
+        note.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerId: 3, clientX: r.left + 30 + dir, clientY: r.top + 8, button: 0 }));
+        note.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 3, clientX: r.left + 30 + dir, clientY: r.top + 8, button: 0 }));
+        return { skip: false, delta: Math.abs(g.scrollLeft - before) };
       });
       if (!panned.skip && panned.delta < 8) bad.push('grid drag did not pan (' + panned.delta + ')');
     }
@@ -2388,7 +2473,10 @@ async function n65to70(page, vp) {
         const end = { l: share.classList.contains('ss-cue-l'), r: share.classList.contains('ss-cue-r') };
         return { start: start, end: end };
       });
-      if (cues.missing) bad.push('no overflowing shared cell');
+      if (cues.missing) {
+        const shares = await page.evaluate(() => document.querySelectorAll('#suggest .ss-share').length);
+        if (shares) bad.push('song shared a cell');
+      }
       else {
         if (!cues.start.r || cues.start.l) bad.push('cue at start ' + JSON.stringify(cues.start));
         if (!cues.end.l || cues.end.r) bad.push('cue at end ' + JSON.stringify(cues.end));
@@ -2425,7 +2513,10 @@ async function n65to70(page, vp) {
         g.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 6, clientX: r.left - 36, clientY: r.top + 6, button: 0 }));
         return { before: before, heldSym: heldSym, atDrag: atDrag, dragged: dragged, pan: share.scrollLeft - left0 };
       });
-      if (held.missing) bad.push('no G in a shared cell');
+      if (held.missing) {
+        const shares = await page.evaluate(() => document.querySelectorAll('#suggest .ss-share').length);
+        if (shares) bad.push('song shared a cell');
+      }
       else {
         if (held.heldSym === held.before) bad.push('hold did not sound (' + held.heldSym + ')');
         if (held.dragged !== held.atDrag) bad.push('drag played ' + held.dragged);
@@ -2445,12 +2536,14 @@ async function n65to70(page, vp) {
         const shown = e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 1;
         const share = [...document.querySelectorAll('#suggest .ss-share .ss-chip')].filter(shown);
         const solo = [...document.querySelectorAll('#suggest .ss-chip')].filter(e => shown(e) && !e.closest('.ss-share'));
-        if (!share.length || !solo.length) return { missing: true };
+        if (!share.length) return { missing: false, none: true };
+        if (!solo.length) return { missing: true };
         const sh = share[0].getBoundingClientRect().height;
         const nh = solo[0].getBoundingClientRect().height;
         return { sh: Math.round(sh * 10) / 10, nh: Math.round(nh * 10) / 10 };
       });
       if (h.missing) bad.push('no shared and single chips');
+      else if (h.none) { /* a song spills instead of sharing a cell */ }
       else if (Math.abs(h.sh - h.nh) > 1) bad.push('shared ' + h.sh + 'px vs neighbour ' + h.nh + 'px');
     }
   }
@@ -2850,6 +2943,20 @@ try {
   }
   await simpleChordParity(browser, port);
   await ipadGrid(browser, port);
+  for (const [w, h] of [[780, 310], [780, 320], [844, 390], [915, 412], [768, 1024], [834, 1194], [1024, 768], [1194, 834], [1280, 800], [1440, 900]]) {
+    const vp = w + 'x' + h;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: w < 1300, isMobile: w < 1300, deviceScaleFactor: 1 });
+    ctx._flowPort = port;
+    await ctx.addInitScript(() => { try { localStorage.clear(); localStorage.setItem('touchChord.tour.v1', 'done'); } catch (e) {} });
+    const page = await ctx.newPage();
+    page.context()._flowPort = port;
+    try { await simpleCover(page, vp); }
+    catch (err) {
+      add(vp, 'simple-cover', [{ kind: 'thrown', el: 'runner', detail: String(err && err.message || err).split('\n')[0].slice(0, 180) }]);
+    }
+    await ctx.close();
+    console.log(vp + ' simple  ' + hits.filter(x => x.vp === vp && x.state === 'simple-rows').length + ' hits');
+  }
   await webkitIpadChips(port);
 } finally {
   await browser.close();

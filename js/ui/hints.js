@@ -1,8 +1,8 @@
 // Play along hint pill (placement, misses, timers).
-import { playAlongKey, playAlongNow } from "../songs/playalong.js?v=2026.12.02.4-d783150";
-import { prog } from "../songs/playback.js?v=2026.12.02.4-d783150";
-import { state, loop, shared } from "../state.js?v=2026.12.02.4-d783150";
-import { nxKeyEl, nxBurst, kidsGoldStep } from "./next.js?v=2026.12.02.4-d783150";
+import { playAlongKey, playAlongNow } from "../songs/playalong.js?v=2026.12.03.3-1c4ed3a";
+import { prog } from "../songs/playback.js?v=2026.12.03.3-1c4ed3a";
+import { state, loop, shared } from "../state.js?v=2026.12.03.3-1c4ed3a";
+import { nxKeyEl, nxBurst, kidsGoldStep } from "./next.js?v=2026.12.03.3-1c4ed3a";
 // v112 Play along hints (Config > Show hints, on by default). A tap that does not advance while a next chord is
 // marked gets one small pill above the keyboard for 2 s: at most one every 4 s, the same hint not again until an
 // advance, never during Play (song or loop) or with Play along off. The tap itself still sounds as before.

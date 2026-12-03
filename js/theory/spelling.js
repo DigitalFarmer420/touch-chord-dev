@@ -1,6 +1,6 @@
 // Note letters, spelling of roots / intervals / chord tones, accSym (display accidentals).
-import { normalizeExt, chordIntervals } from "./chords.js?v=2026.12.02.4-d783150";
-import { DEGREE_STEPS } from "./keys.js?v=2026.12.02.4-d783150";
+import { normalizeExt, chordIntervals } from "./chords.js?v=2026.12.03.3-1c4ed3a";
+import { DEGREE_STEPS } from "./keys.js?v=2026.12.03.3-1c4ed3a";
 
 // v49: display-only accidentals. "Bb" -> "B♭", "F#" -> "F♯", "m7b5" -> "m7♭5".
 // Internal names stay ASCII; call this only where text is shown.

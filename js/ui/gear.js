@@ -1,13 +1,13 @@
 // Gear (Config) menu: volume, band, toggles, factory reset.
-import { api as ChordAudio } from "../audio/index.js?v=2026.12.02.4-d783150";
-import { applySettings, showToast } from "../settings.js?v=2026.12.02.4-d783150";
-import { progStop, progPause, prog, progRedecorate } from "../songs/playback.js?v=2026.12.02.4-d783150";
-import { state, scheduleSave, factoryDefaults, storageClear, collectSettings, saveNow, shared } from "../state.js?v=2026.12.02.4-d783150";
-import { paHintHide } from "./hints.js?v=2026.12.02.4-d783150";
-import { updateSymbol } from "./nowbox.js?v=2026.12.02.4-d783150";
-import { renderPads, refreshHeld } from "./pads.js?v=2026.12.02.4-d783150";
-import { clearSuggestPreview } from "./strip.js?v=2026.12.02.4-d783150";
-import { tourStart } from "./tour.js?v=2026.12.02.4-d783150";
+import { api as ChordAudio } from "../audio/index.js?v=2026.12.03.3-1c4ed3a";
+import { applySettings, showToast } from "../settings.js?v=2026.12.03.3-1c4ed3a";
+import { progStop, progPause, prog, progRedecorate } from "../songs/playback.js?v=2026.12.03.3-1c4ed3a";
+import { state, scheduleSave, factoryDefaults, storageClear, collectSettings, saveNow, shared } from "../state.js?v=2026.12.03.3-1c4ed3a";
+import { paHintHide } from "./hints.js?v=2026.12.03.3-1c4ed3a";
+import { updateSymbol } from "./nowbox.js?v=2026.12.03.3-1c4ed3a";
+import { renderPads, refreshHeld } from "./pads.js?v=2026.12.03.3-1c4ed3a";
+import { clearSuggestPreview } from "./strip.js?v=2026.12.03.3-1c4ed3a";
+import { tourStart } from "./tour.js?v=2026.12.03.3-1c4ed3a";
 
 // v68: master Volume (Config). 0..100, gain = (v/100)^2 (perceptual), 100 = the old level.
 export function setVolume(v) {
