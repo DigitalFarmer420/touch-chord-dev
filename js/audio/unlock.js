@@ -1,6 +1,6 @@
 // iOS audio unlock: silent audio loop, playback session, first-tap unlock.
-import { api as ChordAudio } from "./index.js?v=2026.12.03.4-431206f";
-import { shared } from "../state.js?v=2026.12.03.4-431206f";
+import { api as ChordAudio } from "./index.js?v=2026.12.11.1-4a1fae5";
+import { shared } from "../state.js?v=2026.12.11.1-4a1fae5";
 
 // ---- iOS ring/silent switch bypass ----
 // iOS 17+: navigator.audioSession.type = "playback". Older iOS: a looping,

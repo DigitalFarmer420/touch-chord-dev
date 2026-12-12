@@ -1,14 +1,14 @@
 // Key chip / key row (Full mode key picker).
-import { activeKey, keyDegrees, keyMainNames, keyAltNames, namePc, keyRootName, setKeySpell, keyNoteName } from "../keys.js?v=2026.12.03.4-431206f";
-import { toggleHelpMenu } from "./helpmenu.js?v=2026.12.03.4-431206f";
-import { paintKidKey } from "../kids.js?v=2026.12.03.4-431206f";
-import { state, scheduleSave, shared } from "../state.js?v=2026.12.03.4-431206f";
-import { Theory } from "../theory/index.js?v=2026.12.03.4-431206f";
-import { accSym } from "../theory/spelling.js?v=2026.12.03.4-431206f";
-import { kidsKeyNow } from "./keyboard.js?v=2026.12.03.4-431206f";
-import { updateSymbol } from "./nowbox.js?v=2026.12.03.4-431206f";
-import { refreshHeld } from "./pads.js?v=2026.12.03.4-431206f";
-import { typeHeld, extStillHeld } from "./palette.js?v=2026.12.03.4-431206f";
+import { activeKey, keyDegrees, keyMainNames, keyAltNames, namePc, keyRootName, setKeySpell, keyNoteName } from "../keys.js?v=2026.12.11.1-4a1fae5";
+import { toggleHelpMenu } from "./helpmenu.js?v=2026.12.11.1-4a1fae5";
+import { paintKidKey } from "../kids.js?v=2026.12.11.1-4a1fae5";
+import { state, scheduleSave, shared } from "../state.js?v=2026.12.11.1-4a1fae5";
+import { Theory } from "../theory/index.js?v=2026.12.11.1-4a1fae5";
+import { accSym } from "../theory/spelling.js?v=2026.12.11.1-4a1fae5";
+import { kidsKeyNow } from "./keyboard.js?v=2026.12.11.1-4a1fae5";
+import { updateSymbol } from "./nowbox.js?v=2026.12.11.1-4a1fae5";
+import { refreshHeld } from "./pads.js?v=2026.12.11.1-4a1fae5";
+import { typeHeld, extStillHeld } from "./palette.js?v=2026.12.11.1-4a1fae5";
 
 export function keyLabel(k) {
   return accSym(keyRootName(k)) + (k.mode === "minor" ? " minor" : " major");
