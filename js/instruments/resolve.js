@@ -7,10 +7,10 @@
 // search builds never mutes a string in the middle. A library grip is used
 // as written, even when it mutes one on purpose. No DOM.
 
-import { getInstrument } from "./profiles.js?v=2026.12.11.1-4a1fae5";
-import { shapesFor } from "./shapes.js?v=2026.12.11.1-4a1fae5";
-import { normalizeExt, chordIntervals, buildChord } from "../theory/chords.js?v=2026.12.11.1-4a1fae5";
-import { mod12 } from "../theory/spelling.js?v=2026.12.11.1-4a1fae5";
+import { getInstrument } from "./profiles.js?v=2026.12.13.2-fd67cfd";
+import { shapesFor } from "./shapes.js?v=2026.12.13.2-fd67cfd";
+import { normalizeExt, chordIntervals, buildChord } from "../theory/chords.js?v=2026.12.13.2-fd67cfd";
+import { mod12 } from "../theory/spelling.js?v=2026.12.13.2-fd67cfd";
 
 var ROLE = {
   0: "root", 2: "2", 3: "3", 4: "3", 5: "4", 6: "b5", 7: "5", 8: "#5",
