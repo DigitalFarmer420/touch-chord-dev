@@ -1,8 +1,8 @@
 // Style presets (sound, FX, warmth per style) and the Yoga palette gate.
-import { api as ChordAudio } from "./audio/index.js?v=2026.12.13.3-8243e3e";
-import { setBpm } from "./loop.js?v=2026.12.13.3-8243e3e";
-import { VOICINGS, state, shared } from "./state.js?v=2026.12.13.3-8243e3e";
-import { paintBand } from "./ui/gear.js?v=2026.12.13.3-8243e3e";
+import { api as ChordAudio } from "./audio/index.js?v=2026.12.14.1-33071de";
+import { setBpm } from "./loop.js?v=2026.12.14.1-33071de";
+import { VOICINGS, state, shared } from "./state.js?v=2026.12.14.1-33071de";
+import { paintBand } from "./ui/gear.js?v=2026.12.14.1-33071de";
 
 // ---- Warmth + factory style presets ----
 export const WARMTH_DEFAULT = 25;
