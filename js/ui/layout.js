@@ -1,18 +1,18 @@
 // Simple mode, controls drawer / tabs, size-class changes.
-import { api as ChordAudio } from "../audio/index.js?v=2026.12.14.1-33071de";
-import { activeKey } from "../keys.js?v=2026.12.14.1-33071de";
-import { stopPlayback } from "../loop.js?v=2026.12.14.1-33071de";
-import { prog, progStop, progWalkAt, progWalkTo } from "../songs/playback.js?v=2026.12.14.1-33071de";
-import { state, loop, fingers, scheduleSave, shared } from "../state.js?v=2026.12.14.1-33071de";
-import { magicHintClear } from "./next.js?v=2026.12.14.1-33071de";
-import { fitNowSymbol } from "./nowbox.js?v=2026.12.14.1-33071de";
-import { computeSpec, padSpan, octaveSpan, effectiveLayout, renderPads, liftFinger, refreshHeld } from "./pads.js?v=2026.12.14.1-33071de";
-import { syncPalette, setKeyModeState } from "./palette.js?v=2026.12.14.1-33071de";
-import { placeProg } from "./progbar.js?v=2026.12.14.1-33071de";
-import { paintSimpleSrc } from "./simplesrc.js?v=2026.12.14.1-33071de";
-import { paintSuggestions } from "./strip.js?v=2026.12.14.1-33071de";
-import { paintSustainBtn, setSustain } from "./sustain.js?v=2026.12.14.1-33071de";
-import { upPlaceLock } from "../songs/song.js?v=2026.12.14.1-33071de";
+import { api as ChordAudio } from "../audio/index.js?v=2026.12.14.2-5c4bdd0";
+import { activeKey } from "../keys.js?v=2026.12.14.2-5c4bdd0";
+import { stopPlayback } from "../loop.js?v=2026.12.14.2-5c4bdd0";
+import { prog, progStop, progWalkAt, progWalkTo } from "../songs/playback.js?v=2026.12.14.2-5c4bdd0";
+import { state, loop, fingers, scheduleSave, shared } from "../state.js?v=2026.12.14.2-5c4bdd0";
+import { magicHintClear } from "./next.js?v=2026.12.14.2-5c4bdd0";
+import { fitNowSymbol } from "./nowbox.js?v=2026.12.14.2-5c4bdd0";
+import { computeSpec, padSpan, octaveSpan, effectiveLayout, renderPads, liftFinger, refreshHeld } from "./pads.js?v=2026.12.14.2-5c4bdd0";
+import { syncPalette, setKeyModeState } from "./palette.js?v=2026.12.14.2-5c4bdd0";
+import { placeProg } from "./progbar.js?v=2026.12.14.2-5c4bdd0";
+import { paintSimpleSrc } from "./simplesrc.js?v=2026.12.14.2-5c4bdd0";
+import { paintSuggestions } from "./strip.js?v=2026.12.14.2-5c4bdd0";
+import { paintSustainBtn, setSustain } from "./sustain.js?v=2026.12.14.2-5c4bdd0";
+import { upPlaceLock } from "../songs/song.js?v=2026.12.14.2-5c4bdd0";
 
 // ---- Simple mode + responsive controls (v20) ----
 export function paintSimple() {

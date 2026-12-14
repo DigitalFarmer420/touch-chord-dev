@@ -1,17 +1,17 @@
 // Song bar (uploaded song sections) and the upload active state.
-import { api as ChordAudio } from "../audio/index.js?v=2026.12.14.1-33071de";
-import { prog, placeBadges } from "../songs/playback.js?v=2026.12.14.1-33071de";
-import { paintUpNext, upSelected, upT, upA, upPlaceLock, upEsc, upCurStep } from "../songs/song.js?v=2026.12.14.1-33071de";
-import { upProgObj, upEv, upSym, upFlagged, upSecName } from "../songs/upload.js?v=2026.12.14.1-33071de";
-import { state, shared } from "../state.js?v=2026.12.14.1-33071de";
-import { activeKey } from "../keys.js?v=2026.12.14.1-33071de";
-import { secLyrics } from "../songs/fullchart.js?v=2026.12.14.1-33071de";
-import { upLyrMap, lyrState, paintLyr2, lyrPad } from "./lyrics.js?v=2026.12.14.1-33071de";
-import { fitStrip, stripChips } from "./strip.js?v=2026.12.14.1-33071de";
-import { nextChange, songCue, cueSoon, cueClock, cueWord, cuePieces, placeCueTag, cueChipClass } from "./chordcue.js?v=2026.12.14.1-33071de";
-import { songCardRows, capLayout, cardHead } from "../expert/model.js?v=2026.12.14.1-33071de";
-import { paintSimpleSrc } from "./simplesrc.js?v=2026.12.14.1-33071de";
-import { progLoopBar, songTempo } from "../songs/song.js?v=2026.12.14.1-33071de";
+import { api as ChordAudio } from "../audio/index.js?v=2026.12.14.2-5c4bdd0";
+import { prog, placeBadges } from "../songs/playback.js?v=2026.12.14.2-5c4bdd0";
+import { paintUpNext, upSelected, upT, upA, upPlaceLock, upEsc, upCurStep } from "../songs/song.js?v=2026.12.14.2-5c4bdd0";
+import { upProgObj, upEv, upSym, upFlagged, upSecName } from "../songs/upload.js?v=2026.12.14.2-5c4bdd0";
+import { state, shared } from "../state.js?v=2026.12.14.2-5c4bdd0";
+import { activeKey } from "../keys.js?v=2026.12.14.2-5c4bdd0";
+import { secLyrics } from "../songs/fullchart.js?v=2026.12.14.2-5c4bdd0";
+import { upLyrMap, lyrState, paintLyr2, lyrPad } from "./lyrics.js?v=2026.12.14.2-5c4bdd0";
+import { fitStrip, stripChips } from "./strip.js?v=2026.12.14.2-5c4bdd0";
+import { nextChange, songCue, cueSoon, cueClock, cueWord, cuePieces, placeCueTag, cueChipClass } from "./chordcue.js?v=2026.12.14.2-5c4bdd0";
+import { songCardRows, capLayout, cardHead } from "../expert/model.js?v=2026.12.14.2-5c4bdd0";
+import { paintSimpleSrc } from "./simplesrc.js?v=2026.12.14.2-5c4bdd0";
+import { progLoopBar, songTempo } from "../songs/song.js?v=2026.12.14.2-5c4bdd0";
 // v3.2 test.5: the next-chord cue in the song bar. Full (classic) mode's rows print each chord name inline, right
 // before its word, so there the cue colours that chord name in its grid colour and underlines its word; it brightens one beat
 // before the change (Play) or when the change is the next tap. Simple (Vinh, test.5) shows the words like Expert's
