@@ -1,8 +1,8 @@
 // The Theory object (window.Theory) built from the theory modules.
-import { normalizeExt, chordIntervals, tones, chordSymbol, bassMidi, buildChord } from "./chords.js?v=2026.12.14.3-da08fde";
-import { scaleDegrees, degreeChord } from "./keys.js?v=2026.12.14.3-da08fde";
-import { spellRoot, noteName, spellInterval, chordToneNames, NOTE_NAMES } from "./spelling.js?v=2026.12.14.3-da08fde";
-import { VOICINGS, voicedMidis, pitchClasses } from "./voicing.js?v=2026.12.14.3-da08fde";
+import { normalizeExt, chordIntervals, tones, chordSymbol, bassMidi, buildChord } from "./chords.js?v=2026.12.14.4-964d036";
+import { scaleDegrees, degreeChord } from "./keys.js?v=2026.12.14.4-964d036";
+import { spellRoot, noteName, spellInterval, chordToneNames, NOTE_NAMES } from "./spelling.js?v=2026.12.14.4-964d036";
+import { VOICINGS, voicedMidis, pitchClasses } from "./voicing.js?v=2026.12.14.4-964d036";
 
 var Theory = {
   VOICINGS: VOICINGS,

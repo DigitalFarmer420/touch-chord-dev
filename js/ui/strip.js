@@ -1,23 +1,23 @@
 // The chord table / scale strip: model, chips, taps, preview, fitting.
-import { api as ChordAudio } from "../audio/index.js?v=2026.12.14.3-da08fde";
-import { unlock } from "../audio/unlock.js?v=2026.12.14.3-da08fde";
-import { activeKey, keyDegrees, keyRootName, suggestionKey } from "../keys.js?v=2026.12.14.3-da08fde";
-import { paintKidChip } from "../kids.js?v=2026.12.14.3-da08fde";
-import { paTwin, playAlongGo, playAlongChip } from "../songs/playalong.js?v=2026.12.14.3-da08fde";
-import { rootColumn } from "../songs/jam.js?v=2026.12.14.3-da08fde";
-import { setItemState, progSync, progDecorate, placeBadges, syncGridFrame } from "../songs/playback.js?v=2026.12.14.3-da08fde";
-import { state, fingers, shared } from "../state.js?v=2026.12.14.3-da08fde";
-import { Theory } from "../theory/index.js?v=2026.12.14.3-da08fde";
-import { wrap12, blankExt, mapQuality } from "../theory/quality.js?v=2026.12.14.3-da08fde";
-import { accSym } from "../theory/spelling.js?v=2026.12.14.3-da08fde";
-import { paHintMiss } from "./hints.js?v=2026.12.14.3-da08fde";
-import { kbSound, kidsSoloSpec, kbScheduleReset, kbCancelReset } from "./keyboard.js?v=2026.12.14.3-da08fde";
-import { paintNextHint, paintProgActive, kidsGoldGo, kidsGoldPad } from "./next.js?v=2026.12.14.3-da08fde";
-import { updateSymbol } from "./nowbox.js?v=2026.12.14.3-da08fde";
-import { computeSpec, highlightMidisFromSpec, refreshHeld } from "./pads.js?v=2026.12.14.3-da08fde";
-import { paintProg } from "./progbar.js?v=2026.12.14.3-da08fde";
-import { fxTapPulse } from "./pulse.js?v=2026.12.14.3-da08fde";
-import { sustainPool, sustainActive } from "./sustain.js?v=2026.12.14.3-da08fde";
+import { api as ChordAudio } from "../audio/index.js?v=2026.12.14.4-964d036";
+import { unlock } from "../audio/unlock.js?v=2026.12.14.4-964d036";
+import { activeKey, keyDegrees, keyRootName, suggestionKey } from "../keys.js?v=2026.12.14.4-964d036";
+import { paintKidChip } from "../kids.js?v=2026.12.14.4-964d036";
+import { paTwin, playAlongGo, playAlongChip } from "../songs/playalong.js?v=2026.12.14.4-964d036";
+import { rootColumn } from "../songs/jam.js?v=2026.12.14.4-964d036";
+import { setItemState, progSync, progDecorate, placeBadges, syncGridFrame } from "../songs/playback.js?v=2026.12.14.4-964d036";
+import { state, fingers, shared } from "../state.js?v=2026.12.14.4-964d036";
+import { Theory } from "../theory/index.js?v=2026.12.14.4-964d036";
+import { wrap12, blankExt, mapQuality } from "../theory/quality.js?v=2026.12.14.4-964d036";
+import { accSym } from "../theory/spelling.js?v=2026.12.14.4-964d036";
+import { paHintMiss } from "./hints.js?v=2026.12.14.4-964d036";
+import { kbSound, kidsSoloSpec, kbScheduleReset, kbCancelReset } from "./keyboard.js?v=2026.12.14.4-964d036";
+import { paintNextHint, paintProgActive, kidsGoldGo, kidsGoldPad } from "./next.js?v=2026.12.14.4-964d036";
+import { updateSymbol } from "./nowbox.js?v=2026.12.14.4-964d036";
+import { computeSpec, highlightMidisFromSpec, refreshHeld } from "./pads.js?v=2026.12.14.4-964d036";
+import { paintProg } from "./progbar.js?v=2026.12.14.4-964d036";
+import { fxTapPulse } from "./pulse.js?v=2026.12.14.4-964d036";
+import { sustainPool, sustainActive } from "./sustain.js?v=2026.12.14.4-964d036";
 const suggestTapAt = 0;   // last touch/pen tap on a Next chip (click de-dupe)
 var suggestSeq;
 
@@ -117,13 +117,12 @@ export function applySuggestion(item, hold) {
   if (!Object.keys(fingers).length) kbSound(spec.midis, spec, item, !!hold && state.style === "kids" && !shared.kidsSolo && shared.paKeyMidi == null);   // v112.9: a Kids chord pad pressed by hand   // v83: move the window before mapping the lit keys (v84: not under a held key)
   // A Kids note pad (not the gold one, which returned in stripPress): ONE note, the pad chord's root at the
   // register its chord sounds in, with no bass, through kidsKeyNote: the path every piano key and the star use.
-  // Everything above (chord state, window, hold bookkeeping, hint miss) is unchanged, and the pad's chord stays lit.
+  // Everything above (chord state, window, hold bookkeeping, hint miss) is unchanged. Only the root lights, held and in
+  // the preview after release (kidsKeyNote's suggestPlay lights exactly the note it sounds), as for a key or the star.
   if (hold && hold.kidsPad && state.style === "kids" && !shared.kidsSolo && shared.paKeyMidi == null) {
     var root = kidsPadRoot(spec, item.rootPc);
     if (root != null) {
       kidsKeyNote(root);
-      shared.suggestPreview.midis = highlightMidisFromSpec(spec.midis);
-      shared.suggestPreview.raw = spec.midis.slice();
       return;
     }
   }

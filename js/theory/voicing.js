@@ -1,6 +1,6 @@
 // Voicings (drop / low / close / high / bright) and voiced MIDI notes.
-import { normalizeExt, chordIntervals } from "./chords.js?v=2026.12.14.3-da08fde";
-import { mod12 } from "./spelling.js?v=2026.12.14.3-da08fde";
+import { normalizeExt, chordIntervals } from "./chords.js?v=2026.12.14.4-964d036";
+import { mod12 } from "./spelling.js?v=2026.12.14.4-964d036";
 
 var VOICINGS = ["drop", "low", "close", "high", "bright"];
 export { VOICINGS };
