@@ -1,12 +1,12 @@
 // Play along: advance on the marked key / chip.
-import { magicAdvance } from "./magic.js?v=2026.12.13.2-fd67cfd";
-import { magic, prog, PROG_TEST } from "./playback.js?v=2026.12.13.2-fd67cfd";
-import { sameChord } from "./presets.js?v=2026.12.13.2-fd67cfd";
-import { upSelected, upNextStep } from "./song.js?v=2026.12.13.2-fd67cfd";
-import { state, shared } from "../state.js?v=2026.12.13.2-fd67cfd";
-import { wrap12 } from "../theory/quality.js?v=2026.12.13.2-fd67cfd";
-import { nxNow } from "../ui/next.js?v=2026.12.13.2-fd67cfd";
-import { kidsTapPulse } from "../ui/pulse.js?v=2026.12.13.2-fd67cfd";
+import { magicAdvance } from "./magic.js?v=2026.12.13.3-8243e3e";
+import { magic, prog, PROG_TEST } from "./playback.js?v=2026.12.13.3-8243e3e";
+import { sameChord } from "./presets.js?v=2026.12.13.3-8243e3e";
+import { upSelected, upNextStep } from "./song.js?v=2026.12.13.3-8243e3e";
+import { state, shared } from "../state.js?v=2026.12.13.3-8243e3e";
+import { wrap12 } from "../theory/quality.js?v=2026.12.13.3-8243e3e";
+import { nxNow } from "../ui/next.js?v=2026.12.13.3-8243e3e";
+import { kidsTapPulse } from "../ui/pulse.js?v=2026.12.13.3-8243e3e";
 // v108 Play along (outside Kids; Config > Play along enable, on by default): with a next chord marked
 // (nxNow, the same chord Next plays), tapping one of its tones on the keyboard (pitch class, any octave;
 // Full mode) or that chord's chip (Full and Simple) advances exactly like Next (magicAdvance). Never

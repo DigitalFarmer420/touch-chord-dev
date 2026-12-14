@@ -1,14 +1,14 @@
 // Keyboard window (which octave shows), Kids key placement and the Kids solo note.
-import { activeKey, keyDegrees } from "../keys.js?v=2026.12.13.2-fd67cfd";
-import { kidKey } from "../kids.js?v=2026.12.13.2-fd67cfd";
-import { magic, prog } from "../songs/playback.js?v=2026.12.13.2-fd67cfd";
-import { state, fingers, padsEl, shared } from "../state.js?v=2026.12.13.2-fd67cfd";
-import { wrap12 } from "../theory/quality.js?v=2026.12.13.2-fd67cfd";
-import { paintKeyChip } from "./keychip.js?v=2026.12.13.2-fd67cfd";
-import { kidsHintItem } from "./next.js?v=2026.12.13.2-fd67cfd";
-import { computeSpec, effectiveLayout, renderKeys, paintPads, kbKidsPtr, winKeysNow } from "./pads.js?v=2026.12.13.2-fd67cfd";
-import { KB_RESET_MS, tonicLow } from "./kbmath.js?v=2026.12.13.2-fd67cfd";
-import { stripHeldNow } from "./strip.js?v=2026.12.13.2-fd67cfd";
+import { activeKey, keyDegrees } from "../keys.js?v=2026.12.13.3-8243e3e";
+import { kidKey } from "../kids.js?v=2026.12.13.3-8243e3e";
+import { magic, prog } from "../songs/playback.js?v=2026.12.13.3-8243e3e";
+import { state, fingers, padsEl, shared } from "../state.js?v=2026.12.13.3-8243e3e";
+import { wrap12 } from "../theory/quality.js?v=2026.12.13.3-8243e3e";
+import { paintKeyChip } from "./keychip.js?v=2026.12.13.3-8243e3e";
+import { kidsHintItem } from "./next.js?v=2026.12.13.3-8243e3e";
+import { computeSpec, effectiveLayout, renderKeys, paintPads, kbKidsPtr, winKeysNow } from "./pads.js?v=2026.12.13.3-8243e3e";
+import { KB_RESET_MS, tonicLow } from "./kbmath.js?v=2026.12.13.3-8243e3e";
+import { stripHeldNow } from "./strip.js?v=2026.12.13.3-8243e3e";
 // ---- v83 one-octave window ----
 var kbLast;
 var kbPadAnchor = false;   // v112.9: kbLast came from a Kids chord pad pressed by hand: it leads the window (kbWantLow); v112.10: never over the gold

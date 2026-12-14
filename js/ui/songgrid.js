@@ -1,12 +1,12 @@
 // Loaded song: the grid shows the chords the song plays. Other style pads are taken
 // out of the layout (they do not hold a cell). Jam, the circle and the dashed extras,
 // is still in this file but off unless JAM_IN_SONG is set true. Kids is not touched.
-import { prog } from "../songs/playback.js?v=2026.12.13.2-fd67cfd";
-import { jamRank, takeJam, songChordList, sameSongChord, chordFamily, songGridOn, songMood, songChipFace, songBand, songRowsThatFit, pitchColumns, pitchScrolls, SONG_GAP, songStackPlan, songStackTemplate, songChordKey, planLayoutText, sameAsScaleChip } from "../songs/jam.js?v=2026.12.13.2-fd67cfd";
-import { sameChord } from "../songs/presets.js?v=2026.12.13.2-fd67cfd";
-import { upSelected } from "../songs/song.js?v=2026.12.13.2-fd67cfd";
-import { state, shared, scheduleSave } from "../state.js?v=2026.12.13.2-fd67cfd";
-import { STRIP_QUAL, styleDegreeQual, wireStripTap, prettyAcc, stripLabel } from "./strip.js?v=2026.12.13.2-fd67cfd";
+import { prog } from "../songs/playback.js?v=2026.12.13.3-8243e3e";
+import { jamRank, takeJam, songChordList, sameSongChord, chordFamily, songGridOn, songMood, songChipFace, songBand, songRowsThatFit, pitchColumns, pitchScrolls, SONG_GAP, songStackPlan, songStackTemplate, songChordKey, planLayoutText, sameAsScaleChip } from "../songs/jam.js?v=2026.12.13.3-8243e3e";
+import { sameChord } from "../songs/presets.js?v=2026.12.13.3-8243e3e";
+import { upSelected } from "../songs/song.js?v=2026.12.13.3-8243e3e";
+import { state, shared, scheduleSave } from "../state.js?v=2026.12.13.3-8243e3e";
+import { STRIP_QUAL, styleDegreeQual, wireStripTap, prettyAcc, stripLabel } from "./strip.js?v=2026.12.13.3-8243e3e";
 
 var ROWN = { bright: "b", happy: "h", sad: "s", tension: "t" };
 

@@ -11,7 +11,7 @@
 // musician's table. Ukulele keeps a small open list so a later curation is
 // another array, not a change to the resolver.
 
-import { GUITAR_OPEN, GUITAR_MOVABLE } from "./guitar-data.js?v=2026.12.13.2-fd67cfd";
+import { GUITAR_OPEN, GUITAR_MOVABLE } from "./guitar-data.js?v=2026.12.13.3-8243e3e";
 
 var UKULELE_OPEN = [
   { name: "Open", frets: [0, 0, 0, 3], fingers: [0, 0, 0, 3], barres: [] },

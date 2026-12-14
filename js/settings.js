@@ -1,15 +1,15 @@
 // Applies loaded settings to the UI (applySettings, markOn) and the toast.
-import { api as ChordAudio } from "./audio/index.js?v=2026.12.13.2-fd67cfd";
-import { syncKeySel } from "./keys.js?v=2026.12.13.2-fd67cfd";
-import { setBpm } from "./loop.js?v=2026.12.13.2-fd67cfd";
-import { VOICINGS, state, shared } from "./state.js?v=2026.12.13.2-fd67cfd";
-import { Theory } from "./theory/index.js?v=2026.12.13.2-fd67cfd";
-import { applyStylePreset, enforceYogaDeepPaletteGate, setWarmth, styleTrim } from "./styles.js?v=2026.12.13.2-fd67cfd";
-import { paintProgNumsBtn, paintPlayAlongBtn, setVolume, setBand } from "./ui/gear.js?v=2026.12.13.2-fd67cfd";
-import { paintSimple } from "./ui/layout.js?v=2026.12.13.2-fd67cfd";
-import { setKeyModeState } from "./ui/palette.js?v=2026.12.13.2-fd67cfd";
-import { dumpSustain, paintSustainBtn } from "./ui/sustain.js?v=2026.12.13.2-fd67cfd";
-import { lookApplyNow } from "./ui/look.js?v=2026.12.13.2-fd67cfd";
+import { api as ChordAudio } from "./audio/index.js?v=2026.12.13.3-8243e3e";
+import { syncKeySel } from "./keys.js?v=2026.12.13.3-8243e3e";
+import { setBpm } from "./loop.js?v=2026.12.13.3-8243e3e";
+import { VOICINGS, state, shared } from "./state.js?v=2026.12.13.3-8243e3e";
+import { Theory } from "./theory/index.js?v=2026.12.13.3-8243e3e";
+import { applyStylePreset, enforceYogaDeepPaletteGate, setWarmth, styleTrim } from "./styles.js?v=2026.12.13.3-8243e3e";
+import { paintProgNumsBtn, paintPlayAlongBtn, setVolume, setBand } from "./ui/gear.js?v=2026.12.13.3-8243e3e";
+import { paintSimple } from "./ui/layout.js?v=2026.12.13.3-8243e3e";
+import { setKeyModeState } from "./ui/palette.js?v=2026.12.13.3-8243e3e";
+import { dumpSustain, paintSustainBtn } from "./ui/sustain.js?v=2026.12.13.3-8243e3e";
+import { lookApplyNow } from "./ui/look.js?v=2026.12.13.3-8243e3e";
 
 // N20 PR-A (Simple phone portrait): the style chips sit on one scrolling line. Scroll the picked chip fully into
 // view, clear of the 20 px right fade, after settings load, on a style pick, on resize / rotation and on entering

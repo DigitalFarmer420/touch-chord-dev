@@ -1,6 +1,6 @@
 // Chord intervals, tones, symbols, buildChord, bass note.
-import { mod12, spellRoot, noteName, chordToneNames } from "./spelling.js?v=2026.12.13.2-fd67cfd";
-import { voicedMidis, pitchClasses } from "./voicing.js?v=2026.12.13.2-fd67cfd";
+import { mod12, spellRoot, noteName, chordToneNames } from "./spelling.js?v=2026.12.13.3-8243e3e";
+import { voicedMidis, pitchClasses } from "./voicing.js?v=2026.12.13.3-8243e3e";
 
 export function normalizeExt(ext) {
   ext = ext || {};

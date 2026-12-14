@@ -1,13 +1,13 @@
 // Built-in progressions (PROGRESSIONS: every style + Kids songs) and their parsing.
-import { keyDegrees } from "../keys.js?v=2026.12.13.2-fd67cfd";
-import { upInList, upSteps } from "./song.js?v=2026.12.13.2-fd67cfd";
-import { upProgObj } from "./upload.js?v=2026.12.13.2-fd67cfd";
-import { state, shared } from "../state.js?v=2026.12.13.2-fd67cfd";
-import { Theory } from "../theory/index.js?v=2026.12.13.2-fd67cfd";
-import { wrap12, blankExt } from "../theory/quality.js?v=2026.12.13.2-fd67cfd";
-import { accSym } from "../theory/spelling.js?v=2026.12.13.2-fd67cfd";
-import { rootColumn } from "./jam.js?v=2026.12.13.2-fd67cfd";
-import { STRIP_QUAL, plainRootSpell } from "../ui/strip.js?v=2026.12.13.2-fd67cfd";
+import { keyDegrees } from "../keys.js?v=2026.12.13.3-8243e3e";
+import { upInList, upSteps } from "./song.js?v=2026.12.13.3-8243e3e";
+import { upProgObj } from "./upload.js?v=2026.12.13.3-8243e3e";
+import { state, shared } from "../state.js?v=2026.12.13.3-8243e3e";
+import { Theory } from "../theory/index.js?v=2026.12.13.3-8243e3e";
+import { wrap12, blankExt } from "../theory/quality.js?v=2026.12.13.3-8243e3e";
+import { accSym } from "../theory/spelling.js?v=2026.12.13.3-8243e3e";
+import { rootColumn } from "./jam.js?v=2026.12.13.3-8243e3e";
+import { STRIP_QUAL, plainRootSpell } from "../ui/strip.js?v=2026.12.13.3-8243e3e";
 const PROG_BPM = 80;
 export var PROG_BAR;
 function P(name, s) { return { name: name, steps: s.split("|") }; }
