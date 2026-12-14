@@ -1,15 +1,15 @@
 // Upload song dialog: prompt copy, paste, check, load, library list.
-import { unlock } from "../audio/unlock.js?v=2026.12.14.4-964d036";
-import { namePc, keyRootName } from "../keys.js?v=2026.12.14.4-964d036";
-import { upSave, libGet, paintLib, libEntryToU, upRestoreSel, libOpen, libDelete, libConfirm } from "../songs/library.js?v=2026.12.14.4-964d036";
-import { progBadge } from "../songs/magic.js?v=2026.12.14.4-964d036";
-import { progRedecorate } from "../songs/playback.js?v=2026.12.14.4-964d036";
-import { upInList, paintUpNext, upSelected, upKeyApply, upKeyNow, upTr, upLiveKeyObj, upT, upA, upSetLock, upPlaceLock, upSelect, upEsc, upStepOf, upCurStep, upPickAlt, upLoadOne } from "../songs/song.js?v=2026.12.14.4-964d036";
-import { validateSong, LAYER_NAMES } from "../songs/validate.js?v=2026.12.14.4-964d036";
-import { UP_PROMPT, UP_ARTIST_MAX, UP_SKIP_MAX, upListSchema13Text, upEv, upSym, upFlagged, upFlagList, upSecName, upLoadBegin, upLoadCheck, upLoadCommit } from "../songs/upload.js?v=2026.12.14.4-964d036";
-import { state, shared } from "../state.js?v=2026.12.14.4-964d036";
-import { accSym } from "../theory/spelling.js?v=2026.12.14.4-964d036";
-import { paintUploadActive, upLyricHtml } from "./songbar.js?v=2026.12.14.4-964d036";
+import { unlock } from "../audio/unlock.js?v=2026.12.14.4-6d8cdfb";
+import { namePc, keyRootName } from "../keys.js?v=2026.12.14.4-6d8cdfb";
+import { upSave, libGet, paintLib, libEntryToU, upRestoreSel, libOpen, libDelete, libConfirm } from "../songs/library.js?v=2026.12.14.4-6d8cdfb";
+import { progBadge } from "../songs/magic.js?v=2026.12.14.4-6d8cdfb";
+import { progRedecorate } from "../songs/playback.js?v=2026.12.14.4-6d8cdfb";
+import { upInList, paintUpNext, upSelected, upKeyApply, upKeyNow, upTr, upLiveKeyObj, upT, upA, upSetLock, upPlaceLock, upSelect, upEsc, upStepOf, upCurStep, upPickAlt, upLoadOne } from "../songs/song.js?v=2026.12.14.4-6d8cdfb";
+import { validateSong, LAYER_NAMES } from "../songs/validate.js?v=2026.12.14.4-6d8cdfb";
+import { UP_PROMPT, UP_ARTIST_MAX, UP_SKIP_MAX, upListSchema13Text, upEv, upSym, upFlagged, upFlagList, upSecName, upLoadBegin, upLoadCheck, upLoadCommit } from "../songs/upload.js?v=2026.12.14.4-6d8cdfb";
+import { state, shared } from "../state.js?v=2026.12.14.4-6d8cdfb";
+import { accSym } from "../theory/spelling.js?v=2026.12.14.4-6d8cdfb";
+import { paintUploadActive, upLyricHtml } from "./songbar.js?v=2026.12.14.4-6d8cdfb";
 // v88: the empty-state hint shortens once both title and artist are filled in (live on input)
 // v89: "ready" = the Artist box is filled (an empty title asks for songs by the artist)
 const UP_EMPTY_FULL = "No song yet. Fill in the artist, and a song title if you like. Tap Copy for AI, paste it into any AI, then paste its answer and tap Load.";

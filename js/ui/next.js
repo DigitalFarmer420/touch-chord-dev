@@ -1,15 +1,15 @@
 // Next-chord marks: lookahead, next hint arrow, Kids gold pad / key.
-import { paintKidChip } from "../kids.js?v=2026.12.14.4-964d036";
-import { magicTarget, magicQueue, magicAdvance } from "../songs/magic.js?v=2026.12.14.4-964d036";
-import { magic, setItemState, prog, PROG_TEST, progPlayStart, syncGridFrame } from "../songs/playback.js?v=2026.12.14.4-964d036";
-import { upSelected, upNextStep } from "../songs/song.js?v=2026.12.14.4-964d036";
-import { state, padsEl } from "../state.js?v=2026.12.14.4-964d036";
-import { wrap12 } from "../theory/quality.js?v=2026.12.14.4-964d036";
-import { kbUpdate, kidsSoloSpec } from "./keyboard.js?v=2026.12.14.4-964d036";
-import { paintKidsLyr } from "./lyrics.js?v=2026.12.14.4-964d036";
-import { computeSpec, highlightMidisFromSpec } from "./pads.js?v=2026.12.14.4-964d036";
-import { kidsTapPulse, kidsTapLog } from "./pulse.js?v=2026.12.14.4-964d036";
-import { paintSongBar } from "./songbar.js?v=2026.12.14.4-964d036";
+import { paintKidChip } from "../kids.js?v=2026.12.14.4-6d8cdfb";
+import { magicTarget, magicQueue, magicAdvance } from "../songs/magic.js?v=2026.12.14.4-6d8cdfb";
+import { magic, setItemState, prog, PROG_TEST, progPlayStart, syncGridFrame } from "../songs/playback.js?v=2026.12.14.4-6d8cdfb";
+import { upSelected, upNextStep } from "../songs/song.js?v=2026.12.14.4-6d8cdfb";
+import { state, padsEl } from "../state.js?v=2026.12.14.4-6d8cdfb";
+import { wrap12 } from "../theory/quality.js?v=2026.12.14.4-6d8cdfb";
+import { kbUpdate, kidsSoloSpec } from "./keyboard.js?v=2026.12.14.4-6d8cdfb";
+import { paintKidsLyr } from "./lyrics.js?v=2026.12.14.4-6d8cdfb";
+import { computeSpec, highlightMidisFromSpec } from "./pads.js?v=2026.12.14.4-6d8cdfb";
+import { kidsTapPulse, kidsTapLog } from "./pulse.js?v=2026.12.14.4-6d8cdfb";
+import { paintSongBar } from "./songbar.js?v=2026.12.14.4-6d8cdfb";
 // v99: full mode (not Kids, not Simple, not an uploaded song, which has its own next-chord outline):
 // mark the grid cell of the chord Play would sound right now. Stopped: Play starts at step 1. Playing: the
 // step after the lit one (none in the random part after one pass). No mark when that step has no grid
