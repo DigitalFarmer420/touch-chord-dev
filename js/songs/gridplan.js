@@ -1,9 +1,9 @@
 // Song grid plan. One pass: drop white-key twins, seat scale roots, seat guests, name rows.
-import { wrap12, mapQuality } from "../theory/quality.js?v=2026.12.14.2-5c4bdd0";
-import { buildChord } from "../theory/chords.js?v=2026.12.14.2-5c4bdd0";
-import { scaleDegrees } from "../theory/keys.js?v=2026.12.14.2-5c4bdd0";
-import { VOICINGS } from "../theory/voicing.js?v=2026.12.14.2-5c4bdd0";
-import { placeChipMidis } from "../ui/kbmath.js?v=2026.12.14.2-5c4bdd0";
+import { wrap12, mapQuality } from "../theory/quality.js?v=2026.12.14.3-da08fde";
+import { buildChord } from "../theory/chords.js?v=2026.12.14.3-da08fde";
+import { scaleDegrees } from "../theory/keys.js?v=2026.12.14.3-da08fde";
+import { VOICINGS } from "../theory/voicing.js?v=2026.12.14.3-da08fde";
+import { placeChipMidis } from "../ui/kbmath.js?v=2026.12.14.3-da08fde";
 var SCALE = [1, 3, 5, 7, 9, 11, 13];
 export function songBand(item) {
   if (!item) return "happy";

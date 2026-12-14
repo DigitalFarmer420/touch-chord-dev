@@ -1,6 +1,6 @@
 // Band: drums and groove per style, the beat scheduler.
-import { bandBassMidi, bandIv } from "./bass.js?v=2026.12.14.2-5c4bdd0";
-import { ChordAudio } from "./engine.js?v=2026.12.14.2-5c4bdd0";
+import { bandBassMidi, bandIv } from "./bass.js?v=2026.12.14.3-da08fde";
+import { ChordAudio } from "./engine.js?v=2026.12.14.3-da08fde";
 
 // ===== v75 Band, STEP ONE: a separate groove layer (bass + drums, Jazz adds soft comping) =====
 // Spec: v69/GROOVE-STEP1-SPEC.md (+ amendments). Own gain bus -> limiter -> master Volume (vol), so
